@@ -160,7 +160,11 @@ function renderGames() {
   const token = ++renderToken;
 
   if (!shownGames.length) {
-    gamesHost.innerHTML = '<div class="empty">No games match “' + escapeHtml(homeState.query.trim()) + '”.</div>';
+    const searchText = homeState.query.trim();
+
+    gamesHost.innerHTML = searchText
+      ? '<div class="empty">No games match “' + escapeHtml(searchText) + '”.</div>'
+      : '<div class="empty">No games here yet.</div>';
     return;
   }
 
