@@ -4,7 +4,10 @@ const TYPES = [
   { key: 'functions', label: 'Functions', kind: 'functions' },
   { key: 'enums', label: 'Enums', kind: 'enum' },
   { key: 'offsets', label: 'Offsets', kind: 'offsets' },
+  { key: 'interfaces', label: 'Interfaces', kind: 'interfaces', engines: ['Source'] },
 ];
+
+const LAZY_TYPES = ['functions', 'enums', 'interfaces'];
 
 const KIND_LABELS = {
   pointer: 'Pointer',
@@ -149,6 +152,14 @@ function typeInfo(key) {
   return TYPES.find((type) => type.key === key);
 }
 
+function gameTypes() {
+  return TYPES.filter((type) => !type.engines || type.engines.includes(DS.game.engine));
+}
+
+function isFlatType(type) {
+  return DS_FLAT_TYPES.includes(type);
+}
+
 function hex(value) {
   const number = Number(value);
 
@@ -178,7 +189,7 @@ function viewUrl(type, name, member, sha = DS.sha, diff = diffState.sha) {
   params.set('hash', DS.game.hash);
   params.set('type', type);
 
-  if (name && type !== 'offsets') params.set('idx', name);
+  if (name && !isFlatType(type)) params.set('idx', name);
 
   if (member) params.set('member', member);
 
@@ -295,12 +306,13 @@ function entryFromMembers(type, name, members) {
     rows.push(memberRow(key, value));
   }
 
-  if (!size && rows.length) {
-    const lastRow = rows[rows.length - 1];
-    size = lastRow.offset + lastRow.size;
-  }
+  rows.sort((first, second) => first.offset - second.offset || (first.bit ?? 0) - (second.bit ?? 0));
 
-  return { name, isClass: type === 'classes', inherit, size, rows };
+  const sizeKnown = size > 0 || !rows.length;
+
+  if (!sizeKnown) size = rows.reduce((end, row) => Math.max(end, row.offset + row.size), 0);
+
+  return { name, isClass: type === 'classes', inherit, size, sizeKnown, rows };
 }
 
 function parseEntry(type, name) {
@@ -568,9 +580,9 @@ function formatOffsetValue(name, value) {
   return isDumperEntry(name) ? String(value) : hex(value);
 }
 
-function offsetRows() {
-  const summary = diffFor('offsets');
-  const rows = DS.offsets.map(([name, value]) => ({ name, value, diff: summary ? summary.entries.get(name) || null : null }));
+function flatRows(type) {
+  const summary = diffFor(type);
+  const rows = DS[type].map(([name, value]) => ({ name, value, diff: summary ? summary.entries.get(name) || null : null }));
 
   if (!summary) return rows;
 
@@ -674,7 +686,7 @@ function renderHierarchy(body, entry) {
 }
 
 function ensureType(type) {
-  if ((type !== 'functions' && type !== 'enums') || DS[type]) return Promise.resolve();
+  if (!LAZY_TYPES.includes(type) || DS[type]) return Promise.resolve();
 
   typeLoads[type] ||= loadGameType(DS.game, type, DS.sha).then(
     ({ data, missing }) => {
@@ -727,14 +739,14 @@ function resetDiff(sha) {
 function namesOf(type) {
   if (symbolNames[type]) return symbolNames[type];
 
-  let names = type === 'offsets' ? DS.offsets.map(([name]) => name) : Object.keys(DS[type]);
+  let names = isFlatType(type) ? DS[type].map(([name]) => name) : Object.keys(DS[type]);
 
   const summary = diffFor(type);
 
   if (summary && summary.removed.length) {
     names = names.concat(summary.removed);
 
-    if (type !== 'offsets') names.sort(nameCollator.compare);
+    if (!isFlatType(type)) names.sort(nameCollator.compare);
   }
 
   symbolNames[type] = names;
@@ -743,9 +755,9 @@ function namesOf(type) {
 }
 
 function typeCount(type) {
-  if (type === 'offsets') return DS.offsets.length;
-
   if (!DS[type]) return null;
+
+  if (isFlatType(type)) return DS[type].length;
 
   return Object.keys(DS[type]).length;
 }
@@ -769,7 +781,7 @@ async function openType(type, name = null, member = null, historyMode = 'push') 
   renderTabs();
 
   const label = typeInfo(type).label.toLowerCase();
-  const needsType = (type === 'functions' && !DS.functions) || (type === 'enums' && !DS.enums);
+  const needsType = LAZY_TYPES.includes(type) && !DS[type];
   const needsDiff = diffState.sha && !diffState.summaries[type] && !diffState.errors[type];
 
   if (needsType || needsDiff) {
@@ -813,11 +825,11 @@ function openSymbol(name, member = null, historyMode = 'push') {
   if (!views.some(([key]) => key === viewerState.view)) viewerState.view = 'fields';
 
   viewerState.name = name;
-  viewerState.member = viewerState.type === 'offsets' ? member || name : member;
+  viewerState.member = isFlatType(viewerState.type) ? member || name : member;
 
   updateUrl(historyMode);
 
-  document.title = (name && viewerState.type !== 'offsets' ? name + ' · ' : '') + DS.game.name + ' — Dumpspace';
+  document.title = (name && !isFlatType(viewerState.type) ? name + ' · ' : '') + DS.game.name + ' — Dumpspace';
 
   renderSymbols();
   scrollSymbolIntoView(name);
@@ -841,7 +853,7 @@ function goto(type, name, member = null) {
 function selectMember(member) {
   viewerState.member = member;
 
-  if (viewerState.type === 'offsets') {
+  if (isFlatType(viewerState.type)) {
     viewerState.name = member;
     renderSymbols();
   }
@@ -861,8 +873,8 @@ function selectMember(member) {
 async function applyLocation(historyMode) {
   const params = new URLSearchParams(location.search);
   const requestedType = params.get('type');
-  const type = TYPES.some((entry) => entry.key === requestedType) ? requestedType : 'classes';
-  const name = type === 'offsets' ? params.get('member') : params.get('idx');
+  const type = gameTypes().some((entry) => entry.key === requestedType) ? requestedType : 'classes';
+  const name = isFlatType(type) ? params.get('member') : params.get('idx');
   const requestedDiff = params.get('diff');
   const diff = dsIsSha(requestedDiff) ? requestedDiff : null;
 
@@ -965,7 +977,7 @@ function renderTabs() {
     '<button class="list-toggle" type="button" data-list-toggle aria-label="Show the list">' +
     '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg></button>';
 
-  typeTabs.innerHTML = listToggle + TYPES.map((type) => {
+  typeTabs.innerHTML = listToggle + gameTypes().map((type) => {
     const count = typeCount(type.key);
     const countHtml = count === null ? '' : '<span class="count">' + count.toLocaleString() + '</span>';
     const emptyAttribute = count === 0 ? ' data-empty' : '';
@@ -1022,7 +1034,7 @@ function emptySectionHtml(type) {
     ? 'This upload doesn’t include <code>' + file + '</code>.'
     : '<code>' + file + '</code> in this upload has no entries.';
 
-  const otherSections = TYPES.filter((other) => other.key !== type && typeCount(other.key) !== 0)
+  const otherSections = gameTypes().filter((other) => other.key !== type && typeCount(other.key) !== 0)
     .map((other) => {
       const count = typeCount(other.key);
       const countHtml = count === null ? '' : ' <span class="faint num">' + count.toLocaleString() + '</span>';
@@ -1048,7 +1060,8 @@ function renderMain() {
   if (viewerState.type === 'classes' || viewerState.type === 'structs') renderEntryMain();
   else if (viewerState.type === 'functions') renderFunctionsMain();
   else if (viewerState.type === 'enums') renderEnumMain();
-  else renderOffsetsMain();
+  else if (viewerState.type === 'offsets') renderOffsetsMain();
+  else renderInterfacesMain();
 }
 
 function layoutStripHtml(entry) {
@@ -1075,7 +1088,8 @@ function layoutStripHtml(entry) {
 
   return (
     '<div class="layout-strip"><div class="inherited" style="width: ' + inheritedPercent.toFixed(3) + '%"></div>' + segments + '</div>' +
-    '<div class="layout-scale"><span>0x0</span><span>' + inheritedLabel + '</span><span>' + hex(entry.size) + '</span></div>'
+    '<div class="layout-scale"><span>0x0</span><span>' + inheritedLabel + '</span><span>' +
+    (entry.sizeKnown ? hex(entry.size) : 'fields end at ' + hex(entry.size)) + '</span></div>'
   );
 }
 
@@ -1094,6 +1108,9 @@ function renderEntryMain() {
 
   const inheritance = entry.inherit.length ? '<span class="chain"><span class="faint">extends</span>&nbsp;' + chain + '</span>' : '';
   const sizeHex = wasHtml(before && hex(before.size), hex(entry.size));
+  const sizeMeta = entry.sizeKnown
+    ? '<span class="mono num">' + sizeHex + '</span><span>' + entry.size.toLocaleString() + ' bytes</span>'
+    : '<span class="faint">Size not in dump</span>';
 
   mainPane.innerHTML =
     '<div class="entry-head">' +
@@ -1101,7 +1118,7 @@ function renderEntryMain() {
     '<div class="entry-title"><h1>' + escapeHtml(entry.name) + '</h1>' +
     '<button class="icon-button" type="button" data-copy-name aria-label="Copy name" title="Copy name">' + COPY_ICON + '</button>' +
     linkButtonHtml('icon-button', type, entry.name) + diffTagHtml(change) + '</div>' +
-    '<div class="entry-meta"><span class="mono num">' + sizeHex + '</span><span>' + entry.size.toLocaleString() + ' bytes</span>' +
+    '<div class="entry-meta">' + sizeMeta +
     '<span>' + entry.rows.length + ' fields</span>' + inheritance + '</div>' +
     layoutStripHtml(entry) +
     toolbarHtml(ENTRY_VIEWS, 'Filter fields') +
@@ -1279,7 +1296,7 @@ function renderOffsetsMain() {
     ? '<span>Dumped with ' + (DS.dumperLink ? '<a class="link" href="' + escapeHtml(DS.dumperLink) + '" target="_blank" rel="noopener">' + escapeHtml(DS.dumper) + '</a>' : escapeHtml(DS.dumper)) + '</span>'
     : '';
 
-  const rowsHtml = offsetRows()
+  const rowsHtml = flatRows('offsets')
     .map(({ name, value, diff }) => {
       const isNumber = !isDumperEntry(name);
       const before = diff && diff.status === 'changed' ? diff.before : null;
@@ -1301,6 +1318,37 @@ function renderOffsetsMain() {
     '<div class="entry-meta"><span>' + DS.offsets.length + ' values</span>' + dumper + '</div>' +
     '</div>' +
     '<table class="table"><thead><tr><th>Name</th><th style="width: 200px">Value</th><th class="secondary" style="width: 200px">Decimal</th><th class="row-actions"></th></tr></thead>' +
+    '<tbody>' + rowsHtml + '</tbody></table>';
+}
+
+function interfaceAddress(value) {
+  return value.module + ' + ' + hex(value.rva);
+}
+
+function renderInterfacesMain() {
+  const modules = new Set(DS.interfaces.map(([, value]) => value.module));
+
+  const rowsHtml = flatRows('interfaces')
+    .map(({ name, value, diff }) => {
+      const before = diff && diff.status === 'changed' ? diff.before : null;
+
+      return (
+        '<tr data-member="' + escapeHtml(name) + '" aria-selected="' + (name === viewerState.member) + '" data-diff="' + (diff ? diff.status : '') + '">' +
+        '<td class="member-name">' + escapeHtml(name) + '</td>' +
+        '<td class="mono muted">' + wasHtml(before && before.module !== value.module ? before.module : null, value.module) + '</td>' +
+        '<td class="mono offset">' + wasHtml(before && before.rva !== value.rva ? hex(before.rva) : null, hex(value.rva)) + '</td>' +
+        rowLinkCellHtml(name, { text: interfaceAddress(value), message: 'Copied ' + name + ' address', label: 'Copy ' + name + ' address' }) + '</tr>'
+      );
+    })
+    .join('');
+
+  mainPane.innerHTML =
+    '<div class="entry-head">' +
+    '<div class="entry-kind">interfaces</div>' +
+    '<div class="entry-title"><h1>Interfaces</h1>' + linkButtonHtml('icon-button', 'interfaces', null) + '</div>' +
+    '<div class="entry-meta"><span>' + DS.interfaces.length + ' interfaces</span><span>' + modules.size + (modules.size === 1 ? ' module' : ' modules') + '</span></div>' +
+    '</div>' +
+    '<table class="table"><thead><tr><th>Name</th><th style="width: 200px">Module</th><th style="width: 160px">RVA</th><th class="row-actions"></th></tr></thead>' +
     '<tbody>' + rowsHtml + '</tbody></table>';
 }
 
@@ -1353,7 +1401,8 @@ function renderInspector() {
   if (viewerState.type === 'classes' || viewerState.type === 'structs') renderEntryInspector();
   else if (viewerState.type === 'functions') renderFunctionInspector();
   else if (viewerState.type === 'enums') renderEnumInspector();
-  else renderOffsetInspector();
+  else if (viewerState.type === 'offsets') renderOffsetInspector();
+  else renderInterfaceInspector();
 }
 
 function structPreviewHtml(name) {
@@ -1437,7 +1486,7 @@ function renderEntryInspector() {
     '<div class="inspector-section-title">' + escapeHtml(entry.name) + '</div>' +
     (row ? '' : diffNoteHtml(entryChange, entryFacts)) +
     factsHtml([
-      ['Size', hex(entry.size) + ' <span class="faint">(' + entry.size + ')</span>'],
+      ['Size', entry.sizeKnown ? hex(entry.size) + ' <span class="faint">(' + entry.size + ')</span>' : '<span class="faint">Not in dump</span>'],
       ['Fields', String(entry.rows.length)],
       ['Depth', String(entry.inherit.length)],
       ['Parent', entry.inherit[0] ? symbolLinkHtml(entry.inherit[0]) : '<span class="faint">none</span>'],
@@ -1563,7 +1612,7 @@ function renderEnumInspector() {
 }
 
 function renderOffsetInspector() {
-  const offset = offsetRows().find((row) => row.name === viewerState.member);
+  const offset = flatRows('offsets').find((row) => row.name === viewerState.member);
 
   if (!offset) {
     inspectorPane.innerHTML =
@@ -1612,6 +1661,35 @@ function renderOffsetInspector() {
     snippetHtml('Use it', 'const uintptr_t ' + variableName + ' = moduleBase + ' + hex(value) + ';');
 }
 
+function renderInterfaceInspector() {
+  const entry = flatRows('interfaces').find((row) => row.name === viewerState.member);
+
+  if (!entry) {
+    inspectorPane.innerHTML =
+      '<div class="inspector-section-title">Interfaces</div>' +
+      '<p class="muted" style="margin: 0; line-height: 1.6">Interface pointers by module, as offsets from that module’s base' +
+      (DS.dumper ? ', from ' + escapeHtml(DS.dumper) : '') + '. Select one to get a snippet.</p>';
+    return;
+  }
+
+  const { name, value, diff } = entry;
+  const copy = { text: interfaceAddress(value), message: 'Copied ' + name + ' address', label: 'Copy ' + name + ' address' };
+  const diffFacts = diff && diff.status === 'changed' ? [['Was', escapeHtml(interfaceAddress(diff.before))]] : [];
+  const moduleBase = value.module.replace(/\.[^.]*$/, '').replace(/[^A-Za-z0-9_]/g, '_') + 'Base';
+  const variableName = name.charAt(0).toLowerCase() + name.slice(1).replace(/[^A-Za-z0-9_]/g, '_');
+
+  inspectorPane.innerHTML =
+    inspectorTitleHtml(name, rowActionsHtml(name, copy)) +
+    '<div class="kind-line">Interface</div>' +
+    diffNoteHtml(diff, diffFacts) +
+    factsHtml([
+      ['Module', '<span class="mono">' + escapeHtml(value.module) + '</span>'],
+      ['RVA', hex(value.rva)],
+      ['Decimal', String(value.rva)],
+    ]) +
+    snippetHtml('Use it', 'const uintptr_t ' + variableName + ' = ' + moduleBase + ' + ' + hex(value.rva) + ';');
+}
+
 function paletteCandidates() {
   const candidates = [];
 
@@ -1644,9 +1722,11 @@ function renderPalette() {
   const query = paletteInput.value.trim().toLowerCase();
 
   if (!query) {
-    paletteMatches = namesOf(viewerState.type === 'offsets' || viewerState.type === 'functions' ? 'classes' : viewerState.type)
+    const listType = isFlatType(viewerState.type) || viewerState.type === 'functions' ? 'classes' : viewerState.type;
+
+    paletteMatches = namesOf(listType)
       .slice(0, 50)
-      .map((name) => [name, viewerState.type === 'offsets' || viewerState.type === 'functions' ? 'classes' : viewerState.type]);
+      .map((name) => [name, listType]);
   } else {
     const exact = [];
     const prefix = [];
