@@ -2,10 +2,11 @@ const ENGINE_NAMES = {
   UE5: 'Unreal Engine 5',
   UE4: 'Unreal Engine 4',
   UE3: 'Unreal Engine 3',
-  Unity: 'Unity',
+  Unity: 'Unity Engine',
+  Source: 'Source Engine',
 };
 
-const ENGINE_ORDER = ['UE5', 'UE4', 'UE3', 'Unity'];
+const ENGINE_ORDER = ['UE5', 'UE4', 'UE3', 'Unity', 'Source'];
 
 const HTML_ESCAPES = {
   '&': '&amp;',

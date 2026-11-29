@@ -166,9 +166,18 @@ def check_ntfs_compatibility(files):
   return True, ""
 
 
+ENGINE_FILES = {
+  'Unity-Engine': (['ClassesInfo.json', 'EnumsInfo.json', 'OffsetsInfo.json', 'StructsInfo.json'], ['FunctionsInfo.json']),
+  'Unreal-Engine-3': (['ClassesInfo.json', 'EnumsInfo.json', 'OffsetsInfo.json', 'StructsInfo.json'], ['FunctionsInfo.json']),
+  'Unreal-Engine-4': (['ClassesInfo.json', 'EnumsInfo.json', 'OffsetsInfo.json', 'StructsInfo.json'], ['FunctionsInfo.json']),
+  'Unreal-Engine-5': (['ClassesInfo.json', 'EnumsInfo.json', 'OffsetsInfo.json', 'StructsInfo.json'], ['FunctionsInfo.json']),
+  'Source-Engine': (['ClassesInfo.json', 'OffsetsInfo.json', 'InterfacesInfo.json'], ['StructsInfo.json', 'EnumsInfo.json', 'FunctionsInfo.json']),
+}
+
+
 def basic_check(files):
   folder1 = 'Games'
-  folder2_options = ['Unity', 'Unreal-Engine-3', 'Unreal-Engine-4', 'Unreal-Engine-5']
+  folder2_options = list(ENGINE_FILES)
 
   if any(file_name.count('/') != 3 for file_name in files):
     st = "A file is not in 3 subfolders. All files have to be in Games/(engine)/(Game)."
@@ -240,12 +249,11 @@ def commit_all_changes_at_once(commit_message, text_files, binary_files):
 
 
 def check_changed_files(changed_files):
-  required_files = ['ClassesInfo.json', 'EnumsInfo.json', 'OffsetsInfo.json', 'StructsInfo.json']
-  optional_files = ['FunctionsInfo.json']
+  required_files, optional_files = ENGINE_FILES[changed_files[0].split('/')[1]]
   all_allowed_files = required_files + optional_files
 
   if len(changed_files) < len(required_files) or len(changed_files) > len(all_allowed_files):
-    st = "The amount of changed files must be 4 or 5 per commit. Required: " + ', '.join(required_files) + ". Optional: " + ', '.join(optional_files) + "."
+    st = "The amount of changed files must be " + str(len(required_files)) + " to " + str(len(all_allowed_files)) + " per commit. Required: " + ', '.join(required_files) + ". Optional: " + ', '.join(optional_files) + "."
     print(st)
     return False, st
 
@@ -379,10 +387,12 @@ def generate_hash(timestamp, location, engine):
     return hash_object.hexdigest()[:8]
 
 def check_added_files(added_files):
-  folder3_options = ['ClassesInfo.json', 'EnumsInfo.json', 'FunctionsInfo.json', 'OffsetsInfo.json', 'StructsInfo.json', 'image.jpg']
+  required_files, optional_files = ENGINE_FILES[added_files[0].split('/')[1]]
+  required_files = required_files + ['image.jpg']
+  all_allowed_files = required_files + optional_files
 
-  if len(added_files) != len(folder3_options):
-    st = "The amount of added files for a new game must be 6 per commit and must have exactly these names: " + ', '.join(folder3_options) + "."
+  if len(added_files) < len(required_files) or len(added_files) > len(all_allowed_files):
+    st = "The amount of added files for a new game must be " + str(len(required_files)) + " to " + str(len(all_allowed_files)) + " per commit. Required: " + ', '.join(required_files) + ". Optional: " + ', '.join(optional_files) + "."
     print(st)
     return False, st
   
@@ -405,8 +415,8 @@ def check_added_files(added_files):
   
   files_no_path = [os.path.basename(file) for file in added_files]
 
-  if set(files_no_path) != set(folder3_options):
-    st = "The files changed must have exactly these names:" + ', '.join(folder3_options) + "."
+  if not set(required_files).issubset(set(files_no_path)) or not set(files_no_path).issubset(set(all_allowed_files)):
+    st = "The files added must include " + ', '.join(required_files) + " and may include " + ', '.join(optional_files) + "."
     print(st)
     return False, st
   
@@ -507,6 +517,11 @@ def check_added_files(added_files):
     return True, "Successfully added the new game! You can now view it on the website."
   
 
+def game_exists(file_name):
+  engine, location = file_name.split('/')[1:3]
+  return any(game["engine"] == engine and game["location"] == location for game in json.loads(gameList)["games"])
+
+
 def main():
   added_files, modified_files, other_files = get_file_arrays()
 
@@ -531,27 +546,22 @@ def main():
     env_comment("failure", "No game files detected in this PR; nothing to auto-merge.")
     return
 
-  # A PR must be either adding a new game OR updating an existing one, not both.
-  if added_files and modified_files:
-    env_comment(
-      "failure",
-      "This PR mixes added and modified files. Auto-merge requires either purely new game files or purely updated game files."
-    )
-    return
-
-  files_to_check = added_files if added_files else modified_files
+  files_to_check = added_files + modified_files
 
   _bRes, _sRes = basic_check(files_to_check)
   if not _bRes:
     env_comment("failure", _sRes)
     return
 
-  if added_files:
+  if game_exists(files_to_check[0]):
+    print("--- Running CHANGE files logic ---")
+    bRes, sRes = check_changed_files(files_to_check)
+  elif modified_files:
+    env_comment("failure", "This PR modifies files of a game that isn't in GameList.json.")
+    return
+  else:
     print("--- Running ADD files logic ---")
     bRes, sRes = check_added_files(added_files)
-  else:
-    print("--- Running CHANGE files logic ---")
-    bRes, sRes = check_changed_files(modified_files)
 
   # Safeguard: if the PR was amended while we were processing it, don't merge.
   pr.update()

@@ -136,8 +136,9 @@ function pairEntryNames(before, after) {
 }
 
 function buildDiff(type, beforeData, afterData) {
-  const before = type === 'offsets' ? dsLookup(beforeData) : beforeData;
-  const after = type === 'offsets' ? dsLookup(afterData) : afterData;
+  const isFlat = DS_FLAT_TYPES.includes(type);
+  const before = isFlat ? dsLookup(beforeData) : beforeData;
+  const after = isFlat ? dsLookup(afterData) : afterData;
 
   const pairs = pairEntryNames(before, after);
   const pairedAfter = new Map([...pairs].map(([beforeName, afterName]) => [afterName, beforeName]));
@@ -155,8 +156,8 @@ function buildDiff(type, beforeData, afterData) {
       continue;
     }
 
-    if (type === 'offsets') {
-      if (before[beforeName] !== after[name]) {
+    if (isFlat) {
+      if (JSON.stringify(before[beforeName]) !== JSON.stringify(after[name])) {
         entries.set(name, { status: 'changed', members: new Map(), before: before[beforeName] });
         counts.changed++;
       }

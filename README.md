@@ -21,14 +21,16 @@
 <li>Get the <a href="https://github.com/Spuckwaffel/UEDumper">UEDumper</a> or use the <a href="https://github.com/Spuckwaffel/Dumpspace-Gen">Dumpspace Gen library</a> to generate the Dumpspace JSON files.</li>
 <li>Add the files into a folder in Game/&lt;engine&gt;/&lt;game-name&gt; where the engine folder can have the following names:<br />
 <ul>
-<li>Unity</li>
+<li>Unity-Engine</li>
 <li>Unreal-Engine-3</li>
 <li>Unreal-Engine-4</li>
 <li>Unreal-Engine-5</li>
+<li>Source-Engine</li>
 </ul>
 </li>
 <li>The &lt;game-name&gt; folder should be the Games' name, however instead of using spaces " ", use "-", e.g "Counter Strike" &rarr; "Counter-Strike".</li>
-<li>The Games' folder should contain the 5 generated JSON files and contain one&nbsp;<span style="text-decoration: underline;"><strong>image.jpg</strong></span> file. The image.jpg file is for the thumbnail on the home website. Use and image.jpg that is related to the game. Use a simple google search and get the first JPG file.</li>
+<li>The Games' folder should contain the 5 generated JSON files and contain one&nbsp;<span style="text-decoration: underline;"><strong>image.jpg</strong></span> file. The image.jpg file is for the thumbnail on the home website. Use and image.jpg that is related to the game. Use a simple google search and get the first JPG file.<br />
+For Source-Engine games, ClassesInfo.json, OffsetsInfo.json and InterfacesInfo.json are required, and StructsInfo.json, EnumsInfo.json and FunctionsInfo.json are optional.</li>
 <li>Commit the 6 files and create a pull request. The pull request should only contain these 6 files! The pull request should get automatically merged by the bot if you followed these exact steps.</li>
 <li>View your new game on the website.</li>
 </ol>

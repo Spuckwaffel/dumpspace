@@ -4,7 +4,12 @@ const DS_ENGINES = {
   'Unreal-Engine-5': 'UE5',
   'Unreal-Engine-4': 'UE4',
   'Unreal-Engine-3': 'UE3',
-  Unity: 'Unity',
+  'Unity-Engine': 'Unity',
+  'Source-Engine': 'Source',
+};
+
+const DS_ENGINE_PREVIOUS_FOLDERS = {
+  'Unity-Engine': ['Unity'],
 };
 
 const DS_REPO = 'Spuckwaffel/dumpspace';
@@ -16,7 +21,10 @@ const DS_FILES = {
   functions: 'FunctionsInfo.json.gz',
   enums: 'EnumsInfo.json.gz',
   offsets: 'OffsetsInfo.json.gz',
+  interfaces: 'InterfacesInfo.json.gz',
 };
+
+const DS_FLAT_TYPES = ['offsets', 'interfaces'];
 
 async function dsFetch(path) {
   const response = await fetch(path);
@@ -174,6 +182,17 @@ function dsFunctions(functions) {
     });
 }
 
+function dsInterfaces(data) {
+  return data
+    .filter((entry) => entry && typeof entry === 'object' && !Array.isArray(entry) && Object.keys(entry).length)
+    .map((entry) => {
+      const name = Object.keys(entry)[0];
+      const value = entry[name] && typeof entry[name] === 'object' ? entry[name] : {};
+
+      return [dsText(name), { module: dsText(value.module), rva: dsNumber(value.rva) }];
+    });
+}
+
 function dsEnum(value) {
   if (!Array.isArray(value) || !Array.isArray(value[0])) return null;
 
@@ -209,6 +228,7 @@ function dsGame(game) {
     uploader: dsText(uploader.name),
     uploaderLink: dsSafeUrl(uploader.link),
     directory: 'Games/' + game.engine + '/' + game.location + '/',
+    directories: [game.engine, ...(DS_ENGINE_PREVIOUS_FOLDERS[game.engine] || [])].map((folder) => 'Games/' + folder + '/' + game.location + '/'),
   };
 }
 
@@ -264,8 +284,8 @@ async function loadHomeData() {
   return { games, star, recent };
 }
 
-function dsFileUrl(game, type, sha) {
-  const path = game.directory + DS_FILES[type];
+function dsFileUrl(directory, type, sha) {
+  const path = directory + DS_FILES[type];
   if (!sha) return DS_DATA_ROOT + path;
 
   if (!dsIsSha(sha)) throw new Error('"' + sha + '" is not a commit hash');
@@ -282,19 +302,25 @@ function dsTypeData(type, info) {
 
   if (type === 'enums') return dsEntries(info.data, dsEnum);
 
+  if (type === 'interfaces') return dsInterfaces(info.data);
+
   return info.data.filter((offset) => Array.isArray(offset) && offset.length >= 2).map((offset) => [dsText(offset[0]), dsNumber(offset[1])]);
 }
 
 async function dsSectionInfo(game, type, sha) {
-  try {
-    const info = await dsGzipJson(dsFileUrl(game, type, sha));
+  const directories = sha ? game.directories : [game.directory];
 
-    return { ...info, data: Array.isArray(info.data) ? info.data : [], missing: false };
-  } catch (error) {
-    if (error.status === 404) return { data: [], missing: true };
+  for (const directory of directories) {
+    try {
+      const info = await dsGzipJson(dsFileUrl(directory, type, sha));
 
-    throw error;
+      return { ...info, data: Array.isArray(info.data) ? info.data : [], missing: false };
+    } catch (error) {
+      if (error.status !== 404) throw error;
+    }
   }
+
+  return { data: [], missing: true };
 }
 
 async function loadGameType(game, type, sha = null) {
@@ -350,60 +376,64 @@ async function loadGameData(hash, sha = null) {
     dumperLink: dsSafeUrl(credit.dumper_link),
     functions: null,
     enums: null,
+    interfaces: null,
     missing,
   };
 }
 
 async function loadGameHistory(game) {
-  const path = game.directory.replace(/\/$/, '');
   const seen = new Set();
   const versions = [];
 
-  let from = 'main';
+  for (const directory of game.directories) {
+    const path = directory.replace(/\/$/, '');
 
-  for (let page = 0; page < 10; page++) {
-    const url = 'https://api.github.com/repos/' + DS_REPO + '/commits?path=' + encodeURIComponent(path) + '&per_page=100&sha=' + from;
+    let from = 'main';
 
-    let commits;
+    for (let page = 0; page < 10; page++) {
+      const url = 'https://api.github.com/repos/' + DS_REPO + '/commits?path=' + encodeURIComponent(path) + '&per_page=100&sha=' + from;
 
-    try {
-      commits = await dsJson(url);
-    } catch (error) {
-      if (/HTTP 403|HTTP 429/.test(error.message)) {
-        throw new Error('GitHub’s API limit was reached (60 requests an hour without signing in). Try again later.');
+      let commits;
+
+      try {
+        commits = await dsJson(url);
+      } catch (error) {
+        if (/HTTP 403|HTTP 429/.test(error.message)) {
+          throw new Error('GitHub’s API limit was reached (60 requests an hour without signing in). Try again later.');
+        }
+
+        throw error;
       }
 
-      throw error;
+      let foundMerge = false;
+
+      for (const commit of Array.isArray(commits) ? commits : []) {
+        if (!commit || !dsIsSha(commit.sha) || seen.has(commit.sha)) continue;
+
+        seen.add(commit.sha);
+
+        if (!Array.isArray(commit.parents) || commit.parents.length < 2) continue;
+
+        foundMerge = true;
+
+        const message = dsText(commit.commit && commit.commit.message);
+        const author = (commit.commit && commit.commit.author) || {};
+        const uploader = /from ([A-Za-z0-9-]+)\//.exec(message);
+        const pullRequest = /#(\d+)/.exec(message);
+
+        versions.push({
+          sha: commit.sha,
+          date: Math.floor(dsNumber(Date.parse(author.date)) / 1000),
+          uploader: uploader ? uploader[1] : dsText(author.name),
+          pullRequest: pullRequest ? pullRequest[1] : null,
+        });
+      }
+
+      if (!Array.isArray(commits) || commits.length < 100 || !foundMerge) break;
+
+      from = commits[commits.length - 1].sha;
     }
-
-    let foundMerge = false;
-
-    for (const commit of Array.isArray(commits) ? commits : []) {
-      if (!commit || !dsIsSha(commit.sha) || seen.has(commit.sha)) continue;
-
-      seen.add(commit.sha);
-
-      if (!Array.isArray(commit.parents) || commit.parents.length < 2) continue;
-
-      foundMerge = true;
-
-      const message = dsText(commit.commit && commit.commit.message);
-      const author = (commit.commit && commit.commit.author) || {};
-      const uploader = /from ([A-Za-z0-9-]+)\//.exec(message);
-      const pullRequest = /#(\d+)/.exec(message);
-
-      versions.push({
-        sha: commit.sha,
-        date: Math.floor(dsNumber(Date.parse(author.date)) / 1000),
-        uploader: uploader ? uploader[1] : dsText(author.name),
-        pullRequest: pullRequest ? pullRequest[1] : null,
-      });
-    }
-
-    if (commits.length < 100 || !foundMerge) break;
-
-    from = commits[commits.length - 1].sha;
   }
 
-  return versions;
+  return versions.sort((first, second) => second.date - first.date);
 }
