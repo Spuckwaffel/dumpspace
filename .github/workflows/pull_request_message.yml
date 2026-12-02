@@ -59,9 +59,9 @@ jobs:
         with:
           python-version: "3.10"
 
-      - name: Install PyGithub
+      - name: Install PyGithub and Pillow
         run: |
-          python -m pip install pygithub==2.10.0
+          python -m pip install pygithub==2.10.0 pillow==11.0.0
 
       - name: Check files
         run: |
@@ -90,3 +90,11 @@ jobs:
         env:
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
           MERGE_LABELS: ""
+
+      - name: Place the game image
+        if: ${{ env.ACTION_STATUS == 'success' && env.IMAGE_PATH != '' }}
+        run: |
+          python scripts/place_game_image.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IMAGE_PATH: ${{ env.IMAGE_PATH }}

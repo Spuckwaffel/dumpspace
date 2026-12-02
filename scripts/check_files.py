@@ -174,19 +174,22 @@ ENGINE_FILES = {
   'Source-Engine': (['ClassesInfo.json', 'OffsetsInfo.json', 'InterfacesInfo.json'], ['StructsInfo.json', 'EnumsInfo.json', 'FunctionsInfo.json']),
 }
 
+PLATFORMS = ['Steam', 'Epic', 'Xbox', 'Official', 'Android', 'iOS']
+
+PLATFORM_SUFFIX = re.compile(r'[-_ ](steam|epic|epic-games|egs|xbox|xbox-app|xboxapp|gamepass|game-pass|microsoft-store|ms-store|windows-store|official|android|ios)$', re.IGNORECASE)
+
 
 def basic_check(files):
   folder1 = 'Games'
   folder2_options = list(ENGINE_FILES)
 
-  if any(file_name.count('/') != 3 for file_name in files):
-    st = "A file is not in 3 subfolders. All files have to be in Games/(engine)/(Game)."
+  if any(file_name.split('/')[0] != folder1 for file_name in files):
+    st = "A file is not in the Games folder. All files have to be in Games/(engine)/(Game)/(Platform)/."
     print(st)
     return False, st
 
-
-  if any(file_name.split('/')[0] != folder1 for file_name in files):
-    st = "A file is not in the Games folder. All files have to be in Games/(engine)/(Game)/."
+  if any(file_name.count('/') not in (3, 4) for file_name in files):
+    st = "Dump files have to be in Games/(engine)/(Game)/(Platform)/ and image.jpg in Games/(engine)/(Game)/."
     print(st)
     return False, st
 
@@ -195,11 +198,59 @@ def basic_check(files):
     print(st)
     return False, st
 
+  for file_name in files:
+    is_image = os.path.basename(file_name) == 'image.jpg'
+
+    is_game_image = file_name.count('/') == 3
+    is_platform_image = file_name.count('/') == 4 and file_name.split('/')[3] in PLATFORMS
+
+    if is_image and not (is_game_image or is_platform_image):
+      st = "image.jpg has to be in Games/(engine)/(Game)/ or in its platform folder, not in " + file_name + "."
+      print(st)
+      return False, st
+
+    if not is_image and (file_name.count('/') != 4 or file_name.split('/')[3] not in PLATFORMS):
+      st = "Dump files have to be in a platform folder, Games/(engine)/(Game)/(" + '|'.join(PLATFORMS) + ")/, and " + file_name + " is not."
+      print(st)
+      return False, st
+
+  if len({tuple(file_name.split('/')[1:3]) for file_name in files}) != 1:
+    st = "The files have to belong to one game, not multiple games."
+    print(st)
+    return False, st
+
+  platforms = {file_name.split('/')[3] for file_name in files if file_name.count('/') == 4}
+
+  if len(platforms) != 1:
+    st = "The files have to add or update one platform of one game. Found: " + (', '.join(sorted(platforms)) or "no dump files") + "."
+    print(st)
+    return False, st
+
   ok, msg = check_ntfs_compatibility(files)
   if not ok:
     return False, msg
 
   return True, ""
+
+
+def file_platform(files):
+  return next(file_name.split('/')[3] for file_name in files if file_name.count('/') == 4)
+
+
+def find_game(game_list_data, engine, game_folder):
+  for game in game_list_data['games']:
+    if game['engine'] == engine and any(entry['location'].split('/')[0] == game_folder for entry in game['platforms']):
+      return game
+
+  return None
+
+
+def find_platform(game, platform):
+  return next((entry for entry in game['platforms'] if entry['platform'] == platform), None)
+
+
+def normalize_name(text):
+  return re.sub(r'[^a-z0-9]', '', text.lower())
 
 # --- NEW FUNCTION TO COMMIT ALL FILES AT ONCE ---
 def commit_all_changes_at_once(commit_message, text_files, binary_files):
@@ -249,7 +300,16 @@ def commit_all_changes_at_once(commit_message, text_files, binary_files):
 
 
 def check_changed_files(changed_files):
-  required_files, optional_files = ENGINE_FILES[changed_files[0].split('/')[1]]
+  image_files = [file for file in changed_files if os.path.basename(file) == "image.jpg"]
+
+  if any(file.count('/') == 3 for file in image_files):
+    st = "The game's image.jpg can't be replaced in an update. Only upload the changed JSON files."
+    print(st)
+    return False, st
+
+  changed_files = [file for file in changed_files if file not in image_files]
+
+  required_files, optional_files = ENGINE_FILES[(changed_files or image_files)[0].split('/')[1]]
   all_allowed_files = required_files + optional_files
 
   if len(changed_files) < len(required_files) or len(changed_files) > len(all_allowed_files):
@@ -260,19 +320,12 @@ def check_changed_files(changed_files):
   gameListData = json.loads(gameList)
   updateListData = json.loads(gameUpdates)
   starboardData = json.loads(starboard)
-  game_names = [game["location"] for game in gameListData["games"]]
 
-  if any(all(folder3 not in file_name.split('/')[2] for folder3 in game_names) for file_name in changed_files):
-    st = "A file is not in any supported game (" + ', '.join(game_names) + ") folder. This error should not happen?"
-    print(st)
-    return False, st
-  
-  for file_name in changed_files:
-    if file_name.split('/')[2] != changed_files[0].split('/')[2] or file_name.split('/')[1] != changed_files[0].split('/')[1]:
-      st = "The files have to update one game, not multiple games."
-      print(st)
-      return False, st
-  
+  engine, game_folder = changed_files[0].split('/')[1:3]
+  platform = file_platform(changed_files)
+  platform_entry = find_platform(find_game(gameListData, engine, game_folder), platform)
+  game_label = game_folder + " (" + platform + ")"
+
   files_no_path = [os.path.basename(file) for file in changed_files]
 
   # All required files must be present, and any extra files must be from the optional list
@@ -329,12 +382,9 @@ def check_changed_files(changed_files):
         "link": json.dumps(pr.user.html_url, ensure_ascii=False).replace("\"", "") 
   }
 
-  for game in gameListData['games']:
-    if game['location'] == changed_files[0].split('/')[2]:
-      game['uploaded'] = updated_at
-      gHash = game["hash"]
-      game['uploader']['name'] = json.dumps(pr.user.login, ensure_ascii=False).replace("\"", "")
-      game['uploader']['link'] = json.dumps(pr.user.html_url, ensure_ascii=False).replace("\"", "")
+  platform_entry['uploaded'] = updated_at
+  platform_entry['uploader'] = dict(gUploader)
+  gHash = platform_entry["hash"]
 
   new_update = {
     "type": gType,
@@ -370,15 +420,18 @@ def check_changed_files(changed_files):
       compressed_data = compress_string(content)
       binary_files_to_commit[file + ".gz"] = compressed_data
 
-  commit_message = f"Update game files for {changed_files[0].split('/')[2]}"
+  commit_message = f"Update game files for {game_label}"
   
   if not commit_all_changes_at_once(commit_message, text_files_to_commit, binary_files_to_commit):
       return False, "Failed to create the commit. Please check the logs."
 
+  if image_files:
+    write_to_env("IMAGE_PATH", image_files[0])
+
   if doesntHaveLatestVersion:
-    return True, "Successfully updated " + changed_files[0].split('/')[2]+ ", however the file(s) you uploaded are from generator version " + str(jsonVersion) + ". Please download the latest dumper to get the latest version (" + str(latestVersion) + "). Your version will be deprecated soon."
+    return True, "Successfully updated " + game_label + ", however the file(s) you uploaded are from generator version " + str(jsonVersion) + ". Please download the latest dumper to get the latest version (" + str(latestVersion) + "). Your version will be deprecated soon."
   else:
-    return True, "Successfully updated " + changed_files[0].split('/')[2]+ "! You can now view it on the website."
+    return True, "Successfully updated " + game_label + "! You can now view it on the website."
 
 # Function to generate a hash from timestamp, location, and engine
 def generate_hash(timestamp, location, engine):
@@ -387,32 +440,45 @@ def generate_hash(timestamp, location, engine):
     return hash_object.hexdigest()[:8]
 
 def check_added_files(added_files):
-  required_files, optional_files = ENGINE_FILES[added_files[0].split('/')[1]]
-  required_files = required_files + ['image.jpg']
-  all_allowed_files = required_files + optional_files
+  engine, game_folder = added_files[0].split('/')[1:3]
+  platform = file_platform(added_files)
 
-  if len(added_files) < len(required_files) or len(added_files) > len(all_allowed_files):
-    st = "The amount of added files for a new game must be " + str(len(required_files)) + " to " + str(len(all_allowed_files)) + " per commit. Required: " + ', '.join(required_files) + ". Optional: " + ', '.join(optional_files) + "."
-    print(st)
-    return False, st
-  
-  for file_name in added_files:
-    if file_name.split('/')[2] != added_files[0].split('/')[2] or file_name.split('/')[1] != added_files[0].split('/')[1]:
-      st = "The files have to add one game, not multiple games."
-      print(st)
-      return False, st
-  
   gameListData = json.loads(gameList)
   updateListData = json.loads(gameUpdates)
   starboardData = json.loads(starboard)
 
-  for game in gameListData["games"]:
-    if game["engine"] == added_files[0].split('/')[1] and game["location"] == added_files[0].split('/')[2]:
-        st = "The game already exists in the GameList.json (This should not happen?)"
+  game = find_game(gameListData, engine, game_folder)
+
+  required_files, optional_files = ENGINE_FILES[engine]
+
+  if game is None:
+    required_files = required_files + ['image.jpg']
+  else:
+    optional_files = optional_files + ['image.jpg']
+
+  all_allowed_files = required_files + optional_files
+
+  if len(added_files) < len(required_files) or len(added_files) > len(all_allowed_files):
+    st = "The amount of added files for a new game or platform must be " + str(len(required_files)) + " to " + str(len(all_allowed_files)) + " per commit. Required: " + ', '.join(required_files) + ". Optional: " + ', '.join(optional_files) + "."
+    print(st)
+    return False, st
+
+  if game is None:
+    platform_suffix = PLATFORM_SUFFIX.search(game_folder)
+
+    if platform_suffix:
+      st = "The game folder " + game_folder + " ends with a platform name. Put the files in Games/" + engine + "/" + game_folder[:platform_suffix.start()] + "/" + platform + "/ instead."
+      print(st)
+      return False, st
+
+    for existing_game in gameListData["games"]:
+      existing_folder = existing_game["platforms"][0]["location"].split('/')[0]
+
+      if existing_game["engine"] == engine and normalize_name(game_folder) in (normalize_name(existing_game["name"]), normalize_name(existing_folder)):
+        st = game_folder + " already exists as Games/" + engine + "/" + existing_folder + "/. Put your files in Games/" + engine + "/" + existing_folder + "/" + platform + "/ instead."
         print(st)
         return False, st
-    
-  
+
   files_no_path = [os.path.basename(file) for file in added_files]
 
   if not set(required_files).issubset(set(files_no_path)) or not set(files_no_path).issubset(set(all_allowed_files)):
@@ -454,40 +520,42 @@ def check_added_files(added_files):
     if jsonVersion != latestVersion:
         doesntHaveLatestVersion = True
 
-  game_engine = added_files[0].split('/')[1]
-  game_loc = added_files[0].split('/')[2]
-  
-  new_game = {
-    "hash": generate_hash(updated_at, game_loc, game_engine),
-    "name": game_loc.replace('-', ' '),
-    "engine": game_engine,
-    "location": game_loc,
+  game_label = game_folder + " (" + platform + ")"
+
+  platform_entry = {
+    "platform": platform,
+    "hash": generate_hash(updated_at, game_folder + "/" + platform, engine),
+    "location": game_folder + "/" + platform,
     "uploaded": updated_at,
     "uploader": {
         "name": json.dumps(pr.user.login, ensure_ascii=False).replace("\"", ""),
-        "link": json.dumps(pr.user.html_url, ensure_ascii=False).replace("\"", "") 
+        "link": json.dumps(pr.user.html_url, ensure_ascii=False).replace("\"", "")
     }
   }
 
   new_update = {
     "type": "Added",
-    "hash": new_game["hash"],
-    "uploaded": new_game["uploaded"],
-    "uploader": new_game["uploader"]
+    "hash": platform_entry["hash"],
+    "uploaded": platform_entry["uploaded"],
+    "uploader": platform_entry["uploader"]
   }
 
-  gameListData["games"].append(new_game)
+  if game is None:
+    gameListData["games"].append({"name": game_folder.replace('-', ' '), "engine": engine, "platforms": [platform_entry]})
+  else:
+    game["platforms"].append(platform_entry)
+
   updateListData["updates"].insert(0, new_update)
 
   for entry in starboardData:
-    if entry['name'] == new_game["uploader"]['name']:
+    if entry['name'] == platform_entry["uploader"]['name']:
       entry['count'] += 1
       break
   else:
     starboardData.append(
-      {'name': new_game["uploader"]['name'], 
+      {'name': platform_entry["uploader"]['name'], 
        'count': 1, 
-       'url': new_game["uploader"]['link'],
+       'url': platform_entry["uploader"]['link'],
        'aurl': json.dumps(pr.user.avatar_url, ensure_ascii=False).replace("\"", "") 
        })
 
@@ -506,21 +574,20 @@ def check_added_files(added_files):
       compressed_data = compress_string(content)
       binary_files_to_commit[file + ".gz"] = compressed_data
 
-  commit_message = f"Add new game: {game_loc}"
+  commit_message = f"Add new game: {game_label}" if game is None else f"Add {platform} version of {game_folder}"
   
   if not commit_all_changes_at_once(commit_message, text_files_to_commit, binary_files_to_commit):
       return False, "Failed to create the commit. Please check the logs."
 
+  image_files = [file for file in added_files if os.path.basename(file) == "image.jpg"]
+  if image_files:
+    write_to_env("IMAGE_PATH", image_files[0])
+
   if doesntHaveLatestVersion:
-    return True, "Successfully added the new game, however the file(s) you uploaded are from generator version " + str(jsonVersion) + ". Please download the latest dumper to get the latest version (" + str(latestVersion) + "). Your version will be deprecated soon."
+    return True, "Successfully added " + game_label + ", however the file(s) you uploaded are from generator version " + str(jsonVersion) + ". Please download the latest dumper to get the latest version (" + str(latestVersion) + "). Your version will be deprecated soon."
   else:
-    return True, "Successfully added the new game! You can now view it on the website."
+    return True, "Successfully added " + game_label + "! You can now view it on the website."
   
-
-def game_exists(file_name):
-  engine, location = file_name.split('/')[1:3]
-  return any(game["engine"] == engine and game["location"] == location for game in json.loads(gameList)["games"])
-
 
 def main():
   added_files, modified_files, other_files = get_file_arrays()
@@ -553,11 +620,14 @@ def main():
     env_comment("failure", _sRes)
     return
 
-  if game_exists(files_to_check[0]):
+  engine, game_folder = files_to_check[0].split('/')[1:3]
+  game = find_game(json.loads(gameList), engine, game_folder)
+
+  if game and find_platform(game, file_platform(files_to_check)):
     print("--- Running CHANGE files logic ---")
     bRes, sRes = check_changed_files(files_to_check)
   elif modified_files:
-    env_comment("failure", "This PR modifies files of a game that isn't in GameList.json.")
+    env_comment("failure", "This PR modifies files of a game or platform that isn't in GameList.json.")
     return
   else:
     print("--- Running ADD files logic ---")
