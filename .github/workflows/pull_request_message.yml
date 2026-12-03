@@ -90,11 +90,3 @@ jobs:
         env:
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
           MERGE_LABELS: ""
-
-      - name: Place the game image
-        if: ${{ env.ACTION_STATUS == 'success' && env.IMAGE_PATH != '' }}
-        run: |
-          python scripts/place_game_image.py
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          IMAGE_PATH: ${{ env.IMAGE_PATH }}

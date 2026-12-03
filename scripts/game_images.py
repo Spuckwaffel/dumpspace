@@ -1,7 +1,5 @@
 import io
-import os
 
-from github import Auth, Github, GithubException
 from PIL import Image, ImageFilter
 
 MAX_WIDTH = 640
@@ -81,53 +79,3 @@ def normalized_image(data):
   image.save(output, 'JPEG', quality=QUALITY, optimize=True, progressive=True)
 
   return output.getvalue()
-
-
-def main_content(repo, path):
-  try:
-    return repo.get_contents(path, ref='main')
-  except GithubException as error:
-    if error.status == 404:
-      return None
-
-    raise
-
-
-def main():
-  image_path = os.environ['IMAGE_PATH']
-  engine, game_folder = image_path.split('/')[1:3]
-  game_image_path = 'Games/' + engine + '/' + game_folder + '/image.jpg'
-
-  repo = Github(auth=Auth.Token(os.environ['GITHUB_TOKEN'])).get_repo(os.environ['GITHUB_REPOSITORY'])
-
-  uploaded = main_content(repo, image_path)
-
-  if uploaded is None:
-    print(image_path + " is not on main; the pull request was probably not merged.")
-    return
-
-  if image_path == game_image_path:
-    image = normalized_image(uploaded.decoded_content)
-
-    if image is None:
-      print(image_path + " is already a small JPEG.")
-      return
-
-    repo.update_file(image_path, "Shrink image for " + game_folder, image, uploaded.sha, branch='main')
-    print(f"Shrunk {image_path} from {len(uploaded.decoded_content)} to {len(image)} bytes.")
-    return
-
-  if main_content(repo, game_image_path) is None:
-    image = normalized_image(uploaded.decoded_content) or uploaded.decoded_content
-
-    repo.create_file(game_image_path, "Move image for " + game_folder + " to the game folder", image, branch='main')
-    print(f"Moved {image_path} to {game_image_path} ({len(image)} bytes).")
-  else:
-    print(game_image_path + " already exists; the uploaded image is not used.")
-
-  repo.delete_file(image_path, "Remove image.jpg from the " + image_path.split('/')[3] + " folder of " + game_folder, uploaded.sha, branch='main')
-  print(f"Deleted {image_path}.")
-
-
-if __name__ == "__main__":
-  main()

@@ -9,6 +9,7 @@ import hashlib
 import gzip
 from itertools import islice
 import requests
+from game_images import normalized_image
 
 
 # using an access token
@@ -72,7 +73,7 @@ def get_file_arrays():
 
   return added_files, modified_files, other_files
 
-def get_content_by_name(filename):
+def get_bytes_by_name(filename):
   # Use the SHA cached from pr.get_files() so we skip the separate
   # get_contents() round-trip. Fall back to a contents lookup only if the
   # cache miss is real (shouldn't happen in normal flow).
@@ -80,7 +81,11 @@ def get_content_by_name(filename):
   if sha is None:
     sha = repo.get_contents(filename, ref=pr.head.sha).sha
   blob = repo.get_git_blob(sha)
-  return base64.b64decode(blob.content).decode("utf8")
+  return base64.b64decode(blob.content)
+
+
+def get_content_by_name(filename):
+  return get_bytes_by_name(filename).decode("utf8")
 
 
 def write_to_env(var, value):
@@ -252,19 +257,84 @@ def find_platform(game, platform):
 def normalize_name(text):
   return re.sub(r'[^a-z0-9]', '', text.lower())
 
+
+RECENTLY_ADDED_IMAGES = 5
+
+
+def game_image_path(file_name):
+  return '/'.join(file_name.split('/')[:3]) + '/image.jpg'
+
+
+def blob_bytes(sha):
+  return base64.b64decode(repo.get_git_blob(sha).content)
+
+
+def image_cleanup(tree_sha, text_files, binary_files, upload_files):
+  tree_files = {entry.path: entry for entry in repo.get_git_tree(tree_sha, recursive=True).tree if entry.type == 'blob'}
+
+  images_to_write = {}
+  images_to_delete = []
+
+  def is_untouched(path):
+    return path not in upload_files and path not in binary_files and path not in images_to_write
+
+  for path, entry in tree_files.items():
+    if not path.startswith('Games/') or path.count('/') != 4 or not path.endswith('/image.jpg') or path in upload_files:
+      continue
+
+    game_image = game_image_path(path)
+
+    if game_image not in tree_files and is_untouched(game_image):
+      data = blob_bytes(entry.sha)
+      images_to_write[game_image] = normalized_image(data) or data
+
+    images_to_delete.append(path)
+
+  game_list = json.loads(text_files["Games/GameList.json"])
+  folders_by_hash = {
+    platform["hash"]: 'Games/' + game["engine"] + '/' + platform["location"]
+    for game in game_list["games"]
+    for platform in game["platforms"]
+  }
+
+  recently_added = [update for update in json.loads(text_files["Recent/GameUpdates.json"])["updates"] if update["type"] == "Added"]
+
+  for update in recently_added[:RECENTLY_ADDED_IMAGES]:
+    if update["hash"] not in folders_by_hash:
+      continue
+
+    game_image = game_image_path(folders_by_hash[update["hash"]])
+
+    if game_image not in tree_files or not is_untouched(game_image):
+      continue
+
+    image = normalized_image(blob_bytes(tree_files[game_image].sha))
+    if image:
+      images_to_write[game_image] = image
+
+  return images_to_write, images_to_delete
+
+
 # --- NEW FUNCTION TO COMMIT ALL FILES AT ONCE ---
-def commit_all_changes_at_once(commit_message, text_files, binary_files):
+def commit_all_changes_at_once(commit_message, text_files, binary_files, upload_files):
     """
     Creates a single commit with multiple file changes using the Git Data API.
     :param commit_message: The commit message.
     :param text_files: A dictionary of {path: content_string}.
     :param binary_files: A dictionary of {path: content_bytes}.
+    :param upload_files: The paths in the pull request, which the commit must not touch.
     """
     try:
         # Get the reference for the master branch
         ref = repo.get_git_ref(f'heads/{_master_branch}')
         latest_commit = repo.get_git_commit(ref.object.sha)
         base_tree = latest_commit.tree
+
+        try:
+            images_to_write, images_to_delete = image_cleanup(base_tree.sha, text_files, binary_files, upload_files)
+        except Exception as e:
+            print(f"Skipping the image cleanup: {e}")
+            images_to_write, images_to_delete = {}, []
 
         tree_elements = []
 
@@ -274,11 +344,14 @@ def commit_all_changes_at_once(commit_message, text_files, binary_files):
             tree_elements.append(InputGitTreeElement(path, '100644', 'blob', sha=blob.sha))
         
         # Process binary files (like .gz)
-        for path, content in binary_files.items():
+        for path, content in {**images_to_write, **binary_files}.items():
             # For binary content, we need to base64 encode it
             b64_content = base64.b64encode(content).decode('utf-8')
             blob = repo.create_git_blob(b64_content, 'base64')
             tree_elements.append(InputGitTreeElement(path, '100644', 'blob', sha=blob.sha))
+
+        for path in images_to_delete:
+            tree_elements.append(InputGitTreeElement(path, '100644', 'blob', sha=None))
 
         # Create the new tree
         new_tree = repo.create_git_tree(tree_elements, base_tree)
@@ -293,6 +366,7 @@ def commit_all_changes_at_once(commit_message, text_files, binary_files):
         # Update the branch reference to point to the new commit
         ref.edit(new_commit.sha)
         print(f"Successfully created a single commit with SHA: {new_commit.sha}")
+        print(f"Image cleanup: {len(images_to_write)} written, {len(images_to_delete)} removed")
         return True
     except Exception as e:
         print(f"Failed to create commit: {e}")
@@ -422,11 +496,8 @@ def check_changed_files(changed_files):
 
   commit_message = f"Update game files for {game_label}"
   
-  if not commit_all_changes_at_once(commit_message, text_files_to_commit, binary_files_to_commit):
+  if not commit_all_changes_at_once(commit_message, text_files_to_commit, binary_files_to_commit, changed_files + image_files):
       return False, "Failed to create the commit. Please check the logs."
-
-  if image_files:
-    write_to_env("IMAGE_PATH", image_files[0])
 
   if doesntHaveLatestVersion:
     return True, "Successfully updated " + game_label + ", however the file(s) you uploaded are from generator version " + str(jsonVersion) + ". Please download the latest dumper to get the latest version (" + str(latestVersion) + "). Your version will be deprecated soon."
@@ -574,14 +645,17 @@ def check_added_files(added_files):
       compressed_data = compress_string(content)
       binary_files_to_commit[file + ".gz"] = compressed_data
 
+  platform_images = [file for file in added_files if os.path.basename(file) == "image.jpg" and file.count('/') == 4]
+  game_has_image = game is not None or any(os.path.basename(file) == "image.jpg" and file.count('/') == 3 for file in added_files)
+
+  if platform_images and not game_has_image:
+    image = get_bytes_by_name(platform_images[0])
+    binary_files_to_commit[game_image_path(platform_images[0])] = normalized_image(image) or image
+
   commit_message = f"Add new game: {game_label}" if game is None else f"Add {platform} version of {game_folder}"
   
-  if not commit_all_changes_at_once(commit_message, text_files_to_commit, binary_files_to_commit):
+  if not commit_all_changes_at_once(commit_message, text_files_to_commit, binary_files_to_commit, added_files):
       return False, "Failed to create the commit. Please check the logs."
-
-  image_files = [file for file in added_files if os.path.basename(file) == "image.jpg"]
-  if image_files:
-    write_to_env("IMAGE_PATH", image_files[0])
 
   if doesntHaveLatestVersion:
     return True, "Successfully added " + game_label + ", however the file(s) you uploaded are from generator version " + str(jsonVersion) + ". Please download the latest dumper to get the latest version (" + str(latestVersion) + "). Your version will be deprecated soon."
