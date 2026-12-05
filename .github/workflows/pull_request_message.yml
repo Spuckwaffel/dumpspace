@@ -59,9 +59,9 @@ jobs:
         with:
           python-version: "3.10"
 
-      - name: Install PyGithub
+      - name: Install PyGithub and Pillow
         run: |
-          python -m pip install pygithub==2.10.0
+          python -m pip install pygithub==2.10.0 pillow==11.0.0
 
       - name: Check files
         run: |
