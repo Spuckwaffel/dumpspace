@@ -102,10 +102,10 @@ def write_to_env(var, value):
 def env_comment(type, msg):
   write_to_env("ACTION_STATUS", type)
   if type == "success":
-    write_to_env("ACTION_MESSAGE", "Good news! Your commit passed all checks and is ready to merge, thanks!\\n" + msg)
+    write_to_env("ACTION_MESSAGE", "Good news! Your commit passed all checks and is ready to merge, thanks!\n" + msg)
   else:
-    write_to_env("ACTION_MESSAGE", "Hey there, your pull request could not be merged automatically.\\n\\n" + msg + 
-                 "\\n\\nYou can close this commit or wait for manual acceptance if you belive this was unexpected. You can" + 
+    write_to_env("ACTION_MESSAGE", "Hey there, your pull request could not be merged automatically.\n\n" + msg + 
+                 "\n\nYou can close this commit or wait for manual acceptance if you belive this was unexpected. You can" + 
                  " ignore this and wait if your pull request was NOT for updating or adding games.")
   
 
