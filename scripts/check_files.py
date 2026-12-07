@@ -7,6 +7,7 @@ from github import Github, Auth, InputGitTreeElement
 import base64
 import hashlib
 import gzip
+import tomllib
 from itertools import islice
 import requests
 from game_images import normalized_image
@@ -182,6 +183,86 @@ ENGINE_FILES = {
 PLATFORMS = ['Steam', 'Epic', 'Xbox', 'Official', 'Android', 'iOS']
 
 PLATFORM_SUFFIX = re.compile(r'[-_ ](steam|epic|epic-games|egs|xbox|xbox-app|xboxapp|gamepass|game-pass|microsoft-store|ms-store|windows-store|official|android|ios)$', re.IGNORECASE)
+
+CONFIG_FILE = 'UEDumper.toml'
+DECRYPTION_FILE = 'UEDumper.lua'
+CONFIG_FILES = [CONFIG_FILE, DECRYPTION_FILE]
+MAX_CONFIG_SIZE = 256 * 1024
+
+
+def is_config_file(file_name):
+  return os.path.basename(file_name) in CONFIG_FILES
+
+
+def check_config_files(config_files):
+  # Validates the optional UEDumper engine config and decryption script of a platform
+  # and returns their compressed copies plus the GameList flags they set.
+  binary_files = {}
+  flags = {}
+
+  for file_name in config_files:
+    try:
+      content = get_content_by_name(file_name)
+    except UnicodeDecodeError:
+      return False, file_name + " has to be UTF-8 text.", {}, {}
+
+    if len(content.encode()) > MAX_CONFIG_SIZE:
+      return False, file_name + " is larger than " + str(MAX_CONFIG_SIZE // 1024) + " KB.", {}, {}
+
+    if '\x00' in content:
+      return False, file_name + " has to be text.", {}, {}
+
+    _res, _str = check_for_malicious_code(content)
+    if _res:
+      return False, file_name + ": " + _str, {}, {}
+
+    if os.path.basename(file_name) == CONFIG_FILE:
+      try:
+        config = tomllib.loads(content)
+      except tomllib.TOMLDecodeError as error:
+        return False, file_name + " isn't valid TOML: " + str(error), {}, {}
+
+      engine_table = config.get('Engine')
+      if not isinstance(engine_table, dict) or not isinstance(engine_table.get('Version'), str):
+        return False, file_name + " has no [Engine] Version. Upload the engine config UEDumper saves in Configs.", {}, {}
+
+      flags['config'] = True
+    else:
+      flags['decryption'] = True
+
+    binary_files[file_name + ".gz"] = compress_string(content)
+
+  return True, "", binary_files, flags
+
+
+def apply_config_flags(platform_entry, flags):
+  for flag in flags:
+    platform_entry[flag] = True
+
+
+def check_config_only(config_files):
+  bRes, sRes, binary_files, flags = check_config_files(config_files)
+  if not bRes:
+    print(sRes)
+    return False, sRes
+
+  gameListData = json.loads(gameList)
+
+  engine, game_folder = config_files[0].split('/')[1:3]
+  platform = file_platform(config_files)
+  game_label = game_folder + " (" + platform + ")"
+
+  apply_config_flags(find_platform(find_game(gameListData, engine, game_folder), platform), flags)
+
+  text_files_to_commit = {
+      "Games/GameList.json": json.dumps(gameListData),
+      "Recent/GameUpdates.json": gameUpdates,
+  }
+
+  if not commit_all_changes_at_once(f"Update the UEDumper config for {game_label}", text_files_to_commit, binary_files, config_files):
+    return False, "Failed to create the commit. Please check the logs."
+
+  return True, "Successfully updated the UEDumper config for " + game_label + "! You can now view it on the website."
 
 
 def basic_check(files):
@@ -373,7 +454,7 @@ def commit_all_changes_at_once(commit_message, text_files, binary_files, upload_
         return False
 
 
-def check_changed_files(changed_files):
+def check_changed_files(changed_files, config_files):
   image_files = [file for file in changed_files if os.path.basename(file) == "image.jpg"]
 
   if any(file.count('/') == 3 for file in image_files):
@@ -399,6 +480,11 @@ def check_changed_files(changed_files):
   platform = file_platform(changed_files)
   platform_entry = find_platform(find_game(gameListData, engine, game_folder), platform)
   game_label = game_folder + " (" + platform + ")"
+
+  bRes, sRes, config_binary_files, config_flags = check_config_files(config_files)
+  if not bRes:
+    print(sRes)
+    return False, sRes
 
   files_no_path = [os.path.basename(file) for file in changed_files]
 
@@ -458,6 +544,7 @@ def check_changed_files(changed_files):
 
   platform_entry['uploaded'] = updated_at
   platform_entry['uploader'] = dict(gUploader)
+  apply_config_flags(platform_entry, config_flags)
   gHash = platform_entry["hash"]
 
   new_update = {
@@ -494,9 +581,11 @@ def check_changed_files(changed_files):
       compressed_data = compress_string(content)
       binary_files_to_commit[file + ".gz"] = compressed_data
 
+  binary_files_to_commit.update(config_binary_files)
+
   commit_message = f"Update game files for {game_label}"
   
-  if not commit_all_changes_at_once(commit_message, text_files_to_commit, binary_files_to_commit, changed_files + image_files):
+  if not commit_all_changes_at_once(commit_message, text_files_to_commit, binary_files_to_commit, changed_files + image_files + config_files):
       return False, "Failed to create the commit. Please check the logs."
 
   if doesntHaveLatestVersion:
@@ -510,7 +599,7 @@ def generate_hash(timestamp, location, engine):
     hash_object = hashlib.md5(data_to_hash.encode())
     return hash_object.hexdigest()[:8]
 
-def check_added_files(added_files):
+def check_added_files(added_files, config_files):
   engine, game_folder = added_files[0].split('/')[1:3]
   platform = file_platform(added_files)
 
@@ -556,6 +645,11 @@ def check_added_files(added_files):
     st = "The files added must include " + ', '.join(required_files) + " and may include " + ', '.join(optional_files) + "."
     print(st)
     return False, st
+
+  bRes, sRes, config_binary_files, config_flags = check_config_files(config_files)
+  if not bRes:
+    print(sRes)
+    return False, sRes
   
   updated_at = 0
   for file in added_files:
@@ -603,6 +697,8 @@ def check_added_files(added_files):
         "link": json.dumps(pr.user.html_url, ensure_ascii=False).replace("\"", "")
     }
   }
+
+  apply_config_flags(platform_entry, config_flags)
 
   new_update = {
     "type": "Added",
@@ -652,9 +748,11 @@ def check_added_files(added_files):
     image = get_bytes_by_name(platform_images[0])
     binary_files_to_commit[game_image_path(platform_images[0])] = normalized_image(image) or image
 
+  binary_files_to_commit.update(config_binary_files)
+
   commit_message = f"Add new game: {game_label}" if game is None else f"Add {platform} version of {game_folder}"
   
-  if not commit_all_changes_at_once(commit_message, text_files_to_commit, binary_files_to_commit, added_files):
+  if not commit_all_changes_at_once(commit_message, text_files_to_commit, binary_files_to_commit, added_files + config_files):
       return False, "Failed to create the commit. Please check the logs."
 
   if doesntHaveLatestVersion:
@@ -694,18 +792,28 @@ def main():
     env_comment("failure", _sRes)
     return
 
+  config_files = [file for file in files_to_check if is_config_file(file)]
+  dump_files = [file for file in files_to_check if not is_config_file(file)]
+
   engine, game_folder = files_to_check[0].split('/')[1:3]
   game = find_game(json.loads(gameList), engine, game_folder)
+  platform_exists = game is not None and find_platform(game, file_platform(files_to_check)) is not None
 
-  if game and find_platform(game, file_platform(files_to_check)):
+  if platform_exists and not dump_files:
+    print("--- Running CONFIG files logic ---")
+    bRes, sRes = check_config_only(config_files)
+  elif not dump_files:
+    env_comment("failure", "A UEDumper config can only be added to a platform that is on Dumpspace, or together with its dump files.")
+    return
+  elif platform_exists:
     print("--- Running CHANGE files logic ---")
-    bRes, sRes = check_changed_files(files_to_check)
+    bRes, sRes = check_changed_files(dump_files, config_files)
   elif modified_files:
     env_comment("failure", "This PR modifies files of a game or platform that isn't in GameList.json.")
     return
   else:
     print("--- Running ADD files logic ---")
-    bRes, sRes = check_added_files(added_files)
+    bRes, sRes = check_added_files([file for file in added_files if not is_config_file(file)], config_files)
 
   # Safeguard: if the PR was amended while we were processing it, don't merge.
   pr.update()
