@@ -26,7 +26,9 @@ Games/<engine>/<game-name>/
 │   ├── EnumsInfo.json
 │   ├── OffsetsInfo.json
 │   ├── StructsInfo.json
-│   └── FunctionsInfo.json
+│   ├── FunctionsInfo.json
+│   ├── UEDumper.toml (optional)
+│   └── UEDumper.lua (optional)
 └── Epic/
     └── ...
 ```
@@ -69,6 +71,15 @@ To add another platform to a game that already exists, add the JSON files in a n
 
 The website can take up to 5 minutes to show your changes because of caching.
 
+## Sharing a UEDumper config
+
+You can share the UEDumper engine config of a platform so others can dump the game and use the live editor themselves. Put it in the platform folder next to the JSON files:
+
+- `UEDumper.toml`: the engine config UEDumper saves as `Configs/<game executable>.toml`.
+- `UEDumper.lua`: the decryption script the config's `[Decryption] Script` points to, if the game needs one.
+
+Both files are optional. Include them in the pull request that adds or updates the platform, or send them on their own for a platform that is already on Dumpspace; a pull request with only config files doesn't count as a game update. They have to be UTF-8 text up to 256 KB without links, and `UEDumper.toml` has to contain `[Engine] Version`. The game page then shows a Config button to view and download them.
+
 ## Using the data
 
 All files can be read directly from GitHub, for example:
@@ -78,7 +89,7 @@ https://raw.githubusercontent.com/Spuckwaffel/dumpspace/refs/heads/main/Games/Ga
 ```
 
 - `Games/GameList.json` lists every game with its engine and platforms. Each platform has its own `hash`, which identifies that dump on the website and in the [Dumpspace API](https://github.com/Spuckwaffel/Dumpspace-API), and a `location` relative to the engine folder, such as `Palworld/Xbox`.
-- Each platform folder holds the uploaded JSON files and a gzipped `.json.gz` copy of each, which the website loads.
+- Each platform folder holds the uploaded JSON files and a gzipped `.json.gz` copy of each, which the website loads. A platform with `"config": true` or `"decryption": true` in `GameList.json` also has `UEDumper.toml.gz` or `UEDumper.lua.gz`.
 - `Recent/GameUpdates.json` lists every upload, newest first, and `Games/Starboard.json` counts uploads per contributor.
 
 ## Contributing
