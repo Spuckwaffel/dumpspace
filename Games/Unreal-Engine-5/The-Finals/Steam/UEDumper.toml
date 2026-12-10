@@ -1,53 +1,56 @@
 [Decryption]
-Script = 'Decryption/TheFinals.lua'
+Script = 'Decryption/Discovery-d.Generated.lua'
+TraceScript = 'Tracers/Embark.lua'
 
 [Engine]
 Abi = 'msvc'
 CasePreservingName = false
+DrawTransitionIndex = -1
 EditorOnlyData = false
 EventGraphFastCalls = true
 FastIsChildOf = true
+FieldProperties = true
 LiveCoding = false
 OutlineNumber = false
-ProcessEventIndex = -1
+ProcessEventIndex = 86
 ShortPropertySizes = false
 Stats = false
 Version = '5.7'
 
 [MemberOffsets]
-'FArrayProperty.Inner' = 0xE0
-'FBoolProperty.ByteMask' = 0xDA
-'FBoolProperty.ByteOffset' = 0xD9
-'FBoolProperty.FieldMask' = 0xDB
-'FBoolProperty.FieldSize' = 0xD8
-'FByteProperty.Enum' = 0xD8
-'FClassProperty.MetaClass' = 0xE0
-'FDelegateProperty.SignatureFunction' = 0xD8
-'FEnumProperty.Enum' = 0xE0
-'FEnumProperty.UnderlyingProp' = 0xD8
-'FField.ClassPrivate' = 0x50
+'FArrayProperty.Inner' = 0xF8
+'FBoolProperty.ByteMask' = 0xF2
+'FBoolProperty.ByteOffset' = 0xF1
+'FBoolProperty.FieldMask' = 0xF3
+'FBoolProperty.FieldSize' = 0xF0
+'FByteProperty.Enum' = 0xF0
+'FClassProperty.MetaClass' = 0xF8
+'FDelegateProperty.SignatureFunction' = 0xF0
+'FEnumProperty.Enum' = 0xF8
+'FEnumProperty.UnderlyingProp' = 0xF0
+'FField.ClassPrivate' = 0x60
 'FField.FlagsPrivate' = 0x38
-'FField.NamePrivate' = 0x30
-'FField.Next' = 0x40
+'FField.NamePrivate' = 0x50
+'FField.Next' = 0x68
 'FFieldClass.CastFlags' = 0x10
 'FFieldClass.Name' = 0x40
-'FFieldPathProperty.PropertyClass' = 0xD8
-'FInterfaceProperty.InterfaceClass' = 0xD8
-'FMapProperty.KeyProp' = 0xD8
-'FMapProperty.ValueProp' = 0xE0
-'FMulticastDelegateProperty.SignatureFunction' = 0xD8
-'FObjectPropertyBase.PropertyClass' = 0xD8
-'FProperty.ArrayDim' = 0x8C
-'FProperty.ElementSize' = 0x94
-'FProperty.Offset_Internal' = 0x88
-'FProperty.PropertyFlags' = 0x78
-'FSetProperty.ElementProp' = 0xD8
-'FSoftClassProperty.MetaClass' = 0xE0
-'FStructProperty.Struct' = 0xD8
-'UEnum.Names' = 0xA8
-'UField.Next' = 0x90
-'UFunction.Func' = 0x148
-'UFunction.FunctionFlags' = 0x120
+'FFieldPathProperty.PropertyClass' = 0xF0
+'FInterfaceProperty.InterfaceClass' = 0xF0
+'FMapProperty.KeyProp' = 0xF0
+'FMapProperty.ValueProp' = 0xF8
+'FMulticastDelegateProperty.SignatureFunction' = 0xF0
+'FObjectPropertyBase.PropertyClass' = 0xF0
+'FProperty.ArrayDim' = 0x90
+'FProperty.ElementSize' = 0xA0
+'FProperty.Offset_Internal' = 0x80
+'FProperty.PropertyFlags' = 0x98
+'FSetProperty.ElementProp' = 0xF0
+'FSoftClassProperty.MetaClass' = 0xF8
+'FStructProperty.Struct' = 0xF0
+'UEnum.Names' = 0xB0
+'UField.Next' = 0x98
+'UFunction.Func' = 0x150
+'UFunction.FunctionFlags' = 0x128
 'UFunction.NumParms' = 0x124
 'UFunction.ParmsSize' = 0x126
 'UFunction.ReturnValueOffset' = 0x128
@@ -56,11 +59,11 @@ Version = '5.7'
 'UObject.NamePrivate' = 0x80
 'UObject.ObjectFlags' = 0x8
 'UObject.OuterPrivate' = 0x60
-'UStruct.ChildProperties' = 0xE8
-'UStruct.Children' = 0xB0
-'UStruct.MinAlignment' = 0xC8
-'UStruct.PropertiesSize' = 0xCC
-'UStruct.SuperStruct' = 0xA8
+'UStruct.ChildProperties' = 0xF8
+'UStruct.Children' = 0xB8
+'UStruct.MinAlignment' = 0xC0
+'UStruct.PropertiesSize' = 0xC4
+'UStruct.SuperStruct' = 0xB0
 
 [NamePool]
 AutoDetect = false
@@ -81,16 +84,25 @@ ElementsPerChunk = 0x10000
 InlineChunks = false
 ItemStride = 24
 MaxChunksOffset = 0xC
-MaxElementsOffset = 0xC
-NumChunksOffset = 0xC
-NumElementsOffset = 0xC
+MaxElementsOffset = 0x2C
+NumChunksOffset = 0x2C
+NumElementsOffset = 0x2C
 ObjectPointerOffset = 0x8
 ObjectsOffset = 0x20
 PackedItems = false
 PointerXorKey = 0x0
 
+[Offsets.DrawTransition]
+Ignore = true
+
 [Offsets.GNames]
-Rva = 0xF815240
+Rva = 0xEC60E40
 
 [Offsets.GObjects]
-Rva = 0xFAE4560
+Rva = 0xEF30750
+
+[Offsets.GWorld]
+Ignore = true
+
+[Offsets.ProcessEvent]
+Rva = 0x5DBB10
