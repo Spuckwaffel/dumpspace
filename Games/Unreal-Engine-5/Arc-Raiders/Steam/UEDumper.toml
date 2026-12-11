@@ -1,0 +1,102 @@
+[Decryption]
+Script = 'Decryption/ArcRaiders.lua'
+
+[Engine]
+Abi = 'msvc'
+CasePreservingName = false
+DrawTransitionIndex = -1
+EditorOnlyData = false
+EventGraphFastCalls = true
+FastIsChildOf = true
+FieldProperties = true
+LiveCoding = false
+OutlineNumber = false
+ProcessEventIndex = -1
+ShortPropertySizes = false
+Stats = false
+Version = '5.7'
+
+[MemberOffsets]
+'FArrayProperty.Inner' = 0x160
+'FBoolProperty.ByteMask' = 0x15A
+'FBoolProperty.ByteOffset' = 0x159
+'FBoolProperty.FieldMask' = 0x15B
+'FBoolProperty.FieldSize' = 0x158
+'FByteProperty.Enum' = 0x158
+'FClassProperty.MetaClass' = 0x160
+'FDelegateProperty.SignatureFunction' = 0x158
+'FEnumProperty.Enum' = 0x160
+'FEnumProperty.UnderlyingProp' = 0x158
+'FField.ClassPrivate' = 0xA0
+'FField.NamePrivate' = 0xD0
+'FField.Next' = 0xA8
+'FFieldClass.Name' = 0x20
+'FFieldPathProperty.PropertyClass' = 0x158
+'FInterfaceProperty.InterfaceClass' = 0x158
+'FMapProperty.KeyProp' = 0x158
+'FMapProperty.ValueProp' = 0x160
+'FMulticastDelegateProperty.SignatureFunction' = 0x158
+'FObjectPropertyBase.PropertyClass' = 0x158
+'FProperty.ArrayDim' = 0xE8
+'FProperty.ElementSize' = 0xE4
+'FProperty.Offset_Internal' = 0xFC
+'FProperty.PropertyFlags' = 0xF0
+'FSetProperty.ElementProp' = 0x158
+'FSoftClassProperty.MetaClass' = 0x160
+'FStructProperty.Struct' = 0x158
+'UClass.ClassCastFlags' = 0x198
+'UClass.ClassDefaultObject' = 0x170
+'UEnum.Names' = 0xB0
+'UField.Next' = 0x90
+'UFunction.Func' = 0x148
+'UFunction.FunctionFlags' = 0x120
+'UFunction.ParmsSize' = 0x126
+'UObject.ClassPrivate' = 0x60
+'UObject.InternalIndex' = 0xC
+'UObject.NamePrivate' = 0x20
+'UObject.ObjectFlags' = 0x8
+'UObject.OuterPrivate' = 0x80
+'UStruct.ChildProperties' = 0x108
+'UStruct.Children' = 0xC8
+'UStruct.MinAlignment' = 0xB0
+'UStruct.PropertiesSize' = 0xB4
+'UStruct.SuperStruct' = 0xA8
+
+[NamePool]
+AutoDetect = false
+BlockBits = 16
+BlocksOffset = 0x10
+EntryHeaderOffset = 0x0
+EntryStride = 2
+Kind = 'pool'
+LegacyChunksOffset = 0x0
+LegacyNameOffset = 0x10
+LengthShift = 6
+
+[ObjectArray]
+AutoDetect = false
+ChunkPadding = 0x0
+Chunked = true
+ElementsPerChunk = 0x10000
+InlineChunks = false
+ItemStride = 24
+MaxChunksOffset = 0x2C
+MaxElementsOffset = 0x2C
+NumChunksOffset = 0x2C
+NumElementsOffset = 0x2C
+ObjectPointerOffset = 0x8
+ObjectsOffset = 0x20
+PackedItems = false
+PointerXorKey = 0x0
+
+[Offsets.DrawTransition]
+Ignore = true
+
+[Offsets.GNames]
+Rva = 0xF6F8D40
+
+[Offsets.GObjects]
+Rva = 0xF9C80E0
+
+[Offsets.GWorld]
+Ignore = true
