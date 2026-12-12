@@ -68,7 +68,7 @@ jobs:
           python scripts/check_files.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          UPLOAD_BOT: ${{ vars.UPLOAD_BOT }}
+          UPLOAD_BOT: DumpspaceWorker
         id: script_result
 
       - name: Set PR return message
