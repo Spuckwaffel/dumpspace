@@ -323,6 +323,21 @@ def file_platform(files):
   return next(file_name.split('/')[3] for file_name in files if file_name.count('/') == 4)
 
 
+UPLOAD_BOT = os.getenv("UPLOAD_BOT", "")
+UPLOADER_LINE = re.compile(r'^Uploader: ([A-Za-z0-9][A-Za-z0-9 _.-]{1,38})$', re.MULTILINE)
+
+
+def pr_uploader():
+  uploader_line = UPLOADER_LINE.search(pr.body or '') if UPLOAD_BOT and pr.user.login == UPLOAD_BOT else None
+  if uploader_line:
+    return {"name": uploader_line.group(1), "link": ""}
+
+  return {
+    "name": json.dumps(pr.user.login, ensure_ascii=False).replace("\"", ""),
+    "link": json.dumps(pr.user.html_url, ensure_ascii=False).replace("\"", "")
+  }
+
+
 def find_game(game_list_data, engine, game_folder):
   for game in game_list_data['games']:
     if game['engine'] == engine and any(entry['location'].split('/')[0] == game_folder for entry in game['platforms']):
@@ -537,10 +552,7 @@ def check_changed_files(changed_files, config_files):
   gHash = 0
   gType = "Updated"
   gUploaded = updated_at
-  gUploader = {
-        "name": json.dumps(pr.user.login, ensure_ascii=False).replace("\"", ""),
-        "link": json.dumps(pr.user.html_url, ensure_ascii=False).replace("\"", "") 
-  }
+  gUploader = pr_uploader()
 
   platform_entry['uploaded'] = updated_at
   platform_entry['uploader'] = dict(gUploader)
@@ -692,10 +704,7 @@ def check_added_files(added_files, config_files):
     "hash": generate_hash(updated_at, game_folder + "/" + platform, engine),
     "location": game_folder + "/" + platform,
     "uploaded": updated_at,
-    "uploader": {
-        "name": json.dumps(pr.user.login, ensure_ascii=False).replace("\"", ""),
-        "link": json.dumps(pr.user.html_url, ensure_ascii=False).replace("\"", "")
-    }
+    "uploader": pr_uploader()
   }
 
   apply_config_flags(platform_entry, config_flags)
