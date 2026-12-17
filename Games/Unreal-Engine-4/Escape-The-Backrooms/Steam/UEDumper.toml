@@ -1,0 +1,74 @@
+[Engine]
+Abi = 'msvc'
+CasePreservingName = false
+DetectedVersion = '4.27'
+DetectionDone = true
+DrawTransitionIndex = 100
+EditorOnlyData = false
+EventGraphFastCalls = true
+FastIsChildOf = true
+FieldProperties = true
+LiveCoding = false
+OutlineNumber = false
+PointerSize = 8
+ProcessEventIndex = 68
+ShortPropertySizes = false
+Stats = false
+Version = 'Auto'
+
+[Format]
+Version = 1
+
+[MeasuredMemberOffsets]
+'UFunction.NumParms' = -1
+'UFunction.ReturnValueOffset' = -1
+
+[NamePool]
+AutoDetect = true
+BlockBits = 16
+BlocksOffset = 0x10
+EntryHeaderOffset = 0x0
+EntryStride = 2
+Kind = 'pool'
+LegacyChunksOffset = 0x0
+LegacyIndexOffset = -1
+LegacyNameOffset = 0x10
+LegacyWideNames = false
+LengthShift = 6
+
+[ObjectArray]
+AutoDetect = true
+ChunkPadding = 0x0
+Chunked = true
+ElementsPerChunk = 0x10000
+InlineChunks = false
+ItemStride = 24
+MaxChunksOffset = 0x18
+MaxElementsOffset = 0x10
+NumChunksOffset = 0x1C
+NumElementsOffset = 0x14
+ObjectPointerOffset = 0x0
+ObjectsOffset = 0x0
+PackedItems = false
+PointerXorKey = 0x0
+
+[Offsets.DrawTransition]
+Rva = 0x31430D0
+
+[Offsets.GEngine]
+Rva = 0x568A918
+
+[Offsets.GNames]
+Rva = 0x550DA80
+
+[Offsets.GObjects]
+Rva = 0x5549F30
+
+[Offsets.GWorld]
+Rva = 0x568E1B8
+
+[Offsets.ProcessEvent]
+Rva = 0x19F2230
+
+[Offsets.WorldSignificanceManagers]
+Rva = 0x51E1B30
