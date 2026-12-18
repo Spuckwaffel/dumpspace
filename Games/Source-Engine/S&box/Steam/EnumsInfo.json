@@ -1,1 +1,2031 @@
-{"updated_at":"1797301216367","version":10202,"data":[{"AimMatrixBlendMode":[[{"AimMatrixBlendMode_Additive":0},{"AimMatrixBlendMode_BoneMask":1},{"AimMatrixBlendMode_AdditiveModelSpace":2}],"uint32_t"]},{"AnimParamButton_t":[[{"ANIMPARAM_BUTTON_NONE":0},{"ANIMPARAM_BUTTON_DPAD_UP":1},{"ANIMPARAM_BUTTON_DPAD_RIGHT":2},{"ANIMPARAM_BUTTON_DPAD_DOWN":3},{"ANIMPARAM_BUTTON_DPAD_LEFT":4},{"ANIMPARAM_BUTTON_A":5},{"ANIMPARAM_BUTTON_B":6},{"ANIMPARAM_BUTTON_X":7},{"ANIMPARAM_BUTTON_Y":8},{"ANIMPARAM_BUTTON_LEFT_SHOULDER":9},{"ANIMPARAM_BUTTON_RIGHT_SHOULDER":10},{"ANIMPARAM_BUTTON_LTRIGGER":11},{"ANIMPARAM_BUTTON_RTRIGGER":12}],"uint32_t"]},{"AnimVRFinger_t":[[{"AnimVrFinger_Thumb":0},{"AnimVrFinger_Index":1},{"AnimVrFinger_Middle":2},{"AnimVrFinger_Ring":3},{"AnimVrFinger_Pinky":4}],"uint32_t"]},{"AnimVRHandMotionRange_t":[[{"MotionRange_WithController":0},{"MotionRange_WithoutController":1}],"uint32_t"]},{"AnimVRHand_t":[[{"AnimVRHand_Left":0},{"AnimVRHand_Right":1}],"uint32_t"]},{"AnimValueSource":[[{"MoveHeading":0},{"MoveSpeed":1},{"ForwardSpeed":2},{"StrafeSpeed":3},{"FacingHeading":4},{"ManualFacingHeading":5},{"LookHeading":6},{"LookPitch":7},{"Parameter":8},{"WayPointHeading":9},{"WayPointDistance":10},{"BoundaryRadius":11},{"TargetMoveHeading":12},{"TargetMoveSpeed":13},{"AccelerationHeading":14},{"AccelerationSpeed":15},{"SlopeHeading":16},{"SlopeAngle":17},{"SlopePitch":18},{"SlopeYaw":19},{"GoalDistance":20},{"AccelerationLeftRight":21},{"AccelerationFrontBack":22},{"RootMotionSpeed":23},{"RootMotionTurnSpeed":24},{"MoveHeadingRelativeToLookHeading":25},{"MaxMoveSpeed":26},{"FingerCurl_Thumb":27},{"FingerCurl_Index":28},{"FingerCurl_Middle":29},{"FingerCurl_Ring":30},{"FingerCurl_Pinky":31},{"FingerSplay_Thumb_Index":32},{"FingerSplay_Index_Middle":33},{"FingerSplay_Middle_Ring":34},{"FingerSplay_Ring_Pinky":35}],"uint32_t"]},{"AnimVectorSource":[[{"MoveDirection":0},{"FacingDirection":1},{"LookDirection":2},{"VectorParameter":3},{"WayPointDirection":4},{"Acceleration":5},{"SlopeNormal":6},{"SlopeNormal_WorldSpace":7},{"LookTarget":8},{"LookTarget_WorldSpace":9},{"WayPointPosition":10},{"GoalPosition":11},{"RootMotionVelocity":12}],"uint32_t"]},{"AnimVrBoneTransformSource_t":[[{"AnimVrBoneTransformSource_LiveStream":0},{"AnimVrBoneTransformSource_GripLimit":1}],"uint32_t"]},{"AnimVrFingerSplay_t":[[{"AnimVrFingerSplay_Thumb_Index":0},{"AnimVrFingerSplay_Index_Middle":1},{"AnimVrFingerSplay_Middle_Ring":2},{"AnimVrFingerSplay_Ring_Pinky":3}],"uint32_t"]},{"AnimationProcessingType_t":[[{"ANIMATION_PROCESSING_SERVER_SIMULATION":0},{"ANIMATION_PROCESSING_CLIENT_SIMULATION":1},{"ANIMATION_PROCESSING_CLIENT_PREDICTION":2},{"ANIMATION_PROCESSING_CLIENT_INTERPOLATION":3},{"ANIMATION_PROCESSING_CLIENT_RENDER":4},{"ANIMATION_PROCESSING_MAX":5}],"uint32_t"]},{"AnimationSnapshotType_t":[[{"ANIMATION_SNAPSHOT_SERVER_SIMULATION":0},{"ANIMATION_SNAPSHOT_CLIENT_SIMULATION":1},{"ANIMATION_SNAPSHOT_CLIENT_PREDICTION":2},{"ANIMATION_SNAPSHOT_CLIENT_INTERPOLATION":3},{"ANIMATION_SNAPSHOT_CLIENT_RENDER":4},{"ANIMATION_SNAPSHOT_FINAL_COMPOSITE":5},{"ANIMATION_SNAPSHOT_MAX":6}],"uint32_t"]},{"AssetEditInfoDataType_t":[[{"ASSET_EDIT_INFO_INT":0},{"ASSET_EDIT_INFO_FLOAT":1},{"ASSET_EDIT_INFO_STRING":2},{"ASSET_EDIT_INFO_DATA_TYPE_COUNT":3}],"uint32_t"]},{"AssetEditInfoFilterFunc_t":[[{"ASSET_FILTER_EQUAL":0},{"ASSET_FILTER_NOT_EQUAL":1},{"ASSET_FILTER_EQUAL_OR_MISSING":2},{"ASSET_FILTER_NOT_EQUAL_OR_MISSING":3},{"ASSET_FILTER_LESS":4},{"ASSET_FILTER_LESS_EQUAL":5},{"ASSET_FILTER_GREATER":6},{"ASSET_FILTER_GREATER_EQUAL":7},{"ASSET_FILTER_CONTAINS":8},{"ASSET_FILTER_DOES_NOT_CONTAIN":9},{"ASSET_FILTER_FUNC_COUNT":10}],"uint32_t"]},{"AuthPhysBodyTypeEnum_t":[[{"AUTH_PHYS_BODY_DYNAMIC":2},{"AUTH_PHYS_BODY_KEYFRAMED":1},{"AUTH_PHYS_BODY_STATIC":0}],"uint32_t"]},{"AuthPhysCollisionAttributesModeEnum_t":[[{"AUTH_PHYS_COLL_ATTR_IGNORE":0},{"AUTH_PHYS_COLL_ATTR_OVERRIDE":1},{"AUTH_PHYS_COLL_ATTR_APPEND":2}],"uint32_t"]},{"AuthPhysJointTypeEnum_t":[[{"AUTH_PHYS_SPHERICAL_JOINT":1},{"AUTH_PHYS_REVOLUTE_JOINT":3},{"AUTH_PHYS_PRISMATIC_JOINT":2},{"AUTH_PHYS_ORTHOTWIST_JOINT":4},{"AUTH_PHYS_WELD_JOINT":6},{"AUTH_PHYS_NULL_JOINT":0}],"uint32_t"]},{"AuthPhysShapeTypeEnum_t":[[{"AUTH_PHYS_SHAPE_SPHERE":0},{"AUTH_PHYS_SHAPE_CAPSULE":1},{"AUTH_PHYS_SHAPE_HULL":2},{"AUTH_PHYS_SHAPE_MESH":3}],"uint32_t"]},{"BinaryNodeChildOption":[[{"Child1":0},{"Child2":1}],"uint32_t"]},{"BinaryNodeTiming":[[{"UseChild1":0},{"UseChild2":1},{"SyncChildren":2}],"uint32_t"]},{"Blend2DMode":[[{"Blend2DMode_General":0},{"Blend2DMode_Directional":1}],"uint32_t"]},{"BlendKeyType":[[{"BlendKey_UserValue":0},{"BlendKey_Velocity":1},{"BlendKey_Distance":2},{"BlendKey_RemainingDistance":3}],"uint32_t"]},{"BoneMaskBlendSpace":[[{"BlendSpace_Parent":0},{"BlendSpace_Model":1},{"BlendSpace_Model_RotationOnly":2},{"BlendSpace_Model_TranslationOnly":3}],"uint32_t"]},{"BoneTransformSpace_t":[[{"BoneTransformSpace_Invalid":-1},{"BoneTransformSpace_Parent":0},{"BoneTransformSpace_Model":1},{"BoneTransformSpace_World":2}],"uint32_t"]},{"CAnimationGraphVisualizerPrimitiveType":[[{"ANIMATIONGRAPHVISUALIZERPRIMITIVETYPE_Text":0},{"ANIMATIONGRAPHVISUALIZERPRIMITIVETYPE_Sphere":1},{"ANIMATIONGRAPHVISUALIZERPRIMITIVETYPE_Line":2},{"ANIMATIONGRAPHVISUALIZERPRIMITIVETYPE_Pie":3},{"ANIMATIONGRAPHVISUALIZERPRIMITIVETYPE_Axis":4}],"uint32_t"]},{"CAnimationPoseSetting::AnimationPoseType_t":[[{"CAnimationPoseSetting::Constant":0},{"CAnimationPoseSetting::Rotation":1},{"CAnimationPoseSetting::Position":2},{"CAnimationPoseSetting::Velocity":3}],"uint32_t"]},{"CIKrule::IKRuleEnum_t":[[{"CIKrule::IK_Self":0},{"CIKrule::IK_World":1},{"CIKrule::IK_Ground":2},{"CIKrule::IK_Release":3},{"CIKrule::IK_Attachment":4},{"CIKrule::IK_Unlatch":5},{"CIKrule::IK_Counterrotate":6},{"CIKrule::IK_LocalHierarchy":7}],"uint32_t"]},{"CVAnimationBaseCmdLayer::AnimationCmdEnum_t":[[{"CVAnimationBaseCmdLayer::Do_Nothing":0},{"CVAnimationBaseCmdLayer::LinearDelta":1},{"CVAnimationBaseCmdLayer::NoAnimation":2},{"CVAnimationBaseCmdLayer::Slerp":3},{"CVAnimationBaseCmdLayer::Add":4},{"CVAnimationBaseCmdLayer::Subtract":5},{"CVAnimationBaseCmdLayer::Worldspace":6},{"CVAnimationBaseCmdLayer::Sequence":7},{"CVAnimationBaseCmdLayer::FetchCycle":8},{"CVAnimationBaseCmdLayer::FetchFrame":9},{"CVAnimationBaseCmdLayer::FetchFrameRange":10}],"uint32_t"]},{"ChoiceBlendMethod":[[{"SingleBlendTime":0},{"PerChoiceBlendTimes":1}],"uint32_t"]},{"ChoiceChangeMethod":[[{"OnReset":0},{"OnCycleEnd":1},{"OnResetOrCycleEnd":2}],"uint32_t"]},{"ChoiceMethod":[[{"WeightedRandom":0},{"WeightedRandomNoRepeat":1},{"Iterate":2},{"IterateRandom":3}],"uint32_t"]},{"ConstraintChannel_t":[[{"CONSTRAINT_TX":0},{"CONSTRAINT_TY":1},{"CONSTRAINT_TZ":2},{"CONSTRAINT_RX":3},{"CONSTRAINT_RY":4},{"CONSTRAINT_RZ":5}],"uint32_t"]},{"ControlValue":[[{"ControlValue_MoveHeading":0},{"ControlValue_MoveSpeed":1},{"ControlValue_FacingHeading":2},{"ControlValue_LookHeading":3},{"ControlValue_LookPitch":4},{"ControlValue_WayPointHeading":5},{"ControlValue_WayPointDistance":6},{"ControlValue_BoundaryRadius":7},{"ControlValue_TotalTranslation_SourceState":8},{"ControlValue_TotalTranslation_TargetState":9},{"ControlValue_RemainingTranslation_SourceState":10},{"ControlValue_RemainingTranslation_TargetState":11},{"ControlValue_MoveVsFacingDelta":12},{"ControlValue_SourceStateBlendWeight":13},{"ControlValue_TargetStateBlendWeight":14},{"ControlValue_TargetMoveHeading":15},{"ControlValue_TargetMoveSpeed":16},{"ControlValue_AccelerationHeading":17},{"ControlValue_AccelerationSpeed":18},{"ControlValue_SlopeHeading":19},{"ControlValue_SlopeAngle":20},{"ControlValue_SlopeYaw":21},{"ControlValue_SlopePitch":22},{"ControlValue_GoalDistance":23},{"ControlValue_AccelerationLeftRight":24},{"ControlValue_AccelerationFrontBack":25},{"ControlValue_RootMotionSpeed":26},{"ControlValue_RootMotionTurnSpeed":27},{"ControlValue_MoveHeadingRelativeToLookHeading":28},{"ControlValue_FingerCurl_Thumb":29},{"ControlValue_FingerCurl_Index":30},{"ControlValue_FingerCurl_Middle":31},{"ControlValue_FingerCurl_Ring":32},{"ControlValue_FingerCurl_Pinky":33},{"ControlValue_FingerSplay_Thumb_Index":34},{"ControlValue_FingerSplay_Index_Middle":35},{"ControlValue_FingerSplay_Middle_Ring":36},{"ControlValue_FingerSplay_Ring_Pinky":37},{"ControlValue_Count":38},{"ControlValue_Invalid":255}],"uint32_t"]},{"CubeMapFace_t":[[{"CUBEMAP_FACE_POSITIVE_X":0},{"CUBEMAP_FACE_NEGATIVE_X":1},{"CUBEMAP_FACE_POSITIVE_Y":2},{"CUBEMAP_FACE_NEGATIVE_Y":3},{"CUBEMAP_FACE_POSITIVE_Z":4},{"CUBEMAP_FACE_NEGATIVE_Z":5}],"uint32_t"]},{"DampingSpeedFunction":[[{"NoDamping":0},{"Constant":1},{"Spring":2},{"BouncySpring":3}],"uint32_t"]},{"EntityLumpFlags_t":[[{"ENTITY_LUMP_NONE":0}],"uint32_t"]},{"FacingMode":[[{"FacingMode_Manual":0},{"FacingMode_Path":1},{"FacingMode_LookTarget":2}],"uint32_t"]},{"FinishedConditionOption":[[{"FinishedConditionOption_OnFinished":0},{"FinishedConditionOption_OnAlmostFinished":1}],"uint32_t"]},{"FlexOpCode_t":[[{"FLEX_OP_CONST":1},{"FLEX_OP_FETCH1":2},{"FLEX_OP_FETCH2":3},{"FLEX_OP_ADD":4},{"FLEX_OP_SUB":5},{"FLEX_OP_MUL":6},{"FLEX_OP_DIV":7},{"FLEX_OP_NEG":8},{"FLEX_OP_EXP":9},{"FLEX_OP_OPEN":10},{"FLEX_OP_CLOSE":11},{"FLEX_OP_COMMA":12},{"FLEX_OP_MAX":13},{"FLEX_OP_MIN":14},{"FLEX_OP_2WAY_0":15},{"FLEX_OP_2WAY_1":16},{"FLEX_OP_NWAY":17},{"FLEX_OP_COMBO":18},{"FLEX_OP_DOMINATE":19},{"FLEX_OP_DME_LOWER_EYELID":20},{"FLEX_OP_DME_UPPER_EYELID":21},{"FLEX_OP_SQRT":22},{"FLEX_OP_REMAPVALCLAMPED":23},{"FLEX_OP_SIN":24},{"FLEX_OP_COS":25},{"FLEX_OP_ABS":26}],"uint32_t"]},{"FootLockSubVisualization":[[{"FOOTLOCKSUBVISUALIZATION_ReachabilityAnalysis":0},{"FOOTLOCKSUBVISUALIZATION_IKSolve":1}],"uint32_t"]},{"IKSolverType":[[{"IKSOLVER_Perlin":0},{"IKSOLVER_TwoBone":1},{"IKSOLVER_Fabrik":2},{"IKSOLVER_DogLeg3Bone":3},{"IKSOLVER_CCD":4},{"IKSOLVER_COUNT":5}],"uint32_t"]},{"IKTargetCoordinateSystem":[[{"IKTARGETCOORDINATESYSTEM_WorldSpace":0},{"IKTARGETCOORDINATESYSTEM_ModelSpace":1},{"IKTARGETCOORDINATESYSTEM_COUNT":2}],"uint32_t"]},{"IKTargetSource":[[{"IKTARGETSOURCE_Bone":0},{"IKTARGETSOURCE_AnimgraphParameter":1},{"IKTARGETSOURCE_COUNT":2}],"uint32_t"]},{"IkEndEffectorType":[[{"IkEndEffector_Attachment":0},{"IkEndEffector_Bone":1}],"uint32_t"]},{"IkTargetType":[[{"IkTarget_Attachment":0},{"IkTarget_Bone":1},{"IkTarget_Parameter_ModelSpace":2},{"IkTarget_Parameter_WorldSpace":3}],"uint32_t"]},{"ImportExportOptionsEditableData_t::ExportDefaultFormat_t":[[{"ImportExportOptionsEditableData_t::DEFAULT_FORMAT_DMX":0},{"ImportExportOptionsEditableData_t::DEFAULT_FORMAT_OBJ":1}],"uint32_t"]},{"ImportExportOptionsEditableData_t::ExportEncoding_t":[[{"ImportExportOptionsEditableData_t::ENCODING_TEXT":0},{"ImportExportOptionsEditableData_t::ENCODING_BINARY":1}],"uint32_t"]},{"InputLayoutVariation_t":[[{"INPUT_LAYOUT_VARIATION_DEFAULT":0},{"INPUT_LAYOUT_VARIATION_STREAM1_INSTANCEID":1},{"INPUT_LAYOUT_VARIATION_STREAM1_INSTANCEID_MORPH_VERT_ID":2},{"INPUT_LAYOUT_VARIATION_MAX":3}],"uint32_t"]},{"JiggleBoneSimSpace":[[{"SimSpace_Local":0},{"SimSpace_Model":1},{"SimSpace_World":2}],"uint32_t"]},{"LightSourceShape_t":[[{"LIGHT_SOURCE_SHAPE_SPHERE":0},{"LIGHT_SOURCE_SHAPE_CAPSULE":1},{"LIGHT_SOURCE_SHAPE_RECTANGLE":2}],"uint32_t"]},{"LightType_t":[[{"MATERIAL_LIGHT_DISABLE":0},{"MATERIAL_LIGHT_POINT":1},{"MATERIAL_LIGHT_DIRECTIONAL":2},{"MATERIAL_LIGHT_SPOT":3},{"MATERIAL_LIGHT_ORTHO":4},{"MATERIAL_LIGHT_ENVIRONMENT_PROBE":5}],"uint32_t"]},{"MeshDrawPrimitiveFlags_t":[[{"MESH_DRAW_FLAGS_NONE":0},{"MESH_DRAW_FLAGS_USE_SHADOW_FAST_PATH":1},{"MESH_DRAW_FLAGS_USE_COMPRESSED_NORMAL_TANGENT":2},{"MESH_DRAW_INPUT_LAYOUT_IS_NOT_MATCHED_TO_MATERIAL":8},{"MESH_DRAW_FLAGS_USE_COMPRESSED_PER_VERTEX_LIGHTING":16},{"MESH_DRAW_FLAGS_USE_UNCOMPRESSED_PER_VERTEX_LIGHTING":32},{"MESH_DRAW_FLAGS_CAN_BATCH_WITH_DYNAMIC_SHADER_CONSTANTS":64},{"MESH_DRAW_FLAGS_DRAW_LAST":128}],"uint32_t"]},{"MeshTranslucencyType_t":[[{"MESH_TRANSLUCENCY_FULLY_OPAQUE":0},{"MESH_TRANSLUCENCY_PARTIALLY_ALPHA_BLENDED":1},{"MESH_TRANSLUCENCY_FULLY_ALPHA_BLENDED":2}],"uint32_t"]},{"ModelBoneFlexComponent_t":[[{"MODEL_BONE_FLEX_INVALID":-1},{"MODEL_BONE_FLEX_TX":0},{"MODEL_BONE_FLEX_TY":1},{"MODEL_BONE_FLEX_TZ":2}],"uint32_t"]},{"ModelSkeletonData_t::BoneFlags_t":[[{"ModelSkeletonData_t::FLAG_NO_BONE_FLAGS":0},{"ModelSkeletonData_t::FLAG_BONEFLEXDRIVER":4},{"ModelSkeletonData_t::FLAG_PHYSICS":16},{"ModelSkeletonData_t::FLAG_ATTACHMENT":32},{"ModelSkeletonData_t::FLAG_ANIMATION":64},{"ModelSkeletonData_t::FLAG_MESH":128},{"ModelSkeletonData_t::FLAG_HITBOX":256},{"ModelSkeletonData_t::FLAG_RETARGET_SRC":512},{"ModelSkeletonData_t::FLAG_BONE_USED_BY_VERTEX_LOD0":1024},{"ModelSkeletonData_t::FLAG_BONE_USED_BY_VERTEX_LOD1":2048},{"ModelSkeletonData_t::FLAG_BONE_USED_BY_VERTEX_LOD2":4096},{"ModelSkeletonData_t::FLAG_BONE_USED_BY_VERTEX_LOD3":8192},{"ModelSkeletonData_t::FLAG_BONE_USED_BY_VERTEX_LOD4":16384},{"ModelSkeletonData_t::FLAG_BONE_USED_BY_VERTEX_LOD5":32768},{"ModelSkeletonData_t::FLAG_BONE_USED_BY_VERTEX_LOD6":65536},{"ModelSkeletonData_t::FLAG_BONE_HIDDEN":131072},{"ModelSkeletonData_t::FLAG_BONE_MERGE_READ":262144},{"ModelSkeletonData_t::FLAG_BONE_MERGE_WRITE":524288},{"ModelSkeletonData_t::FLAG_ALL_BONE_FLAGS":1048575},{"ModelSkeletonData_t::BLEND_PREALIGNED":1048576},{"ModelSkeletonData_t::FLAG_RIGIDLENGTH":2097152},{"ModelSkeletonData_t::FLAG_PROCEDURAL":4194304}],"uint32_t"]},{"MorphBundleType_t":[[{"MORPH_BUNDLE_TYPE_NONE":0},{"MORPH_BUNDLE_TYPE_POSITION_SPEED":1},{"MORPH_BUNDLE_TYPE_NORMAL_WRINKLE":2},{"MORPH_BUNDLE_TYPE_COUNT":3}],"uint32_t"]},{"MorphEncodingType_t":[[{"ENCODING_TYPE_OBJECT_SPACE":0},{"ENCODING_TYPE_TANGENT_SPACE":1},{"ENCODING_TYPE_COUNT":2}],"uint32_t"]},{"MorphFlexControllerRemapType_t":[[{"MORPH_FLEXCONTROLLER_REMAP_PASSTHRU":0},{"MORPH_FLEXCONTROLLER_REMAP_2WAY":1},{"MORPH_FLEXCONTROLLER_REMAP_NWAY":2},{"MORPH_FLEXCONTROLLER_REMAP_EYELID":3}],"uint32_t"]},{"MorphLookupType_t":[[{"LOOKUP_TYPE_TEXCOORD":0},{"LOOKUP_TYPE_VERTEX_ID":1},{"LOOKUP_TYPE_COUNT":2}],"uint32_t"]},{"MotionSamplingMethod":[[{"Uniform":0},{"AtFootCycleStart":1}],"uint32_t"]},{"ObjectTypeFlags_t":[[{"OBJECT_TYPE_NONE":0},{"OBJECT_TYPE_IMAGE_LOD":1},{"OBJECT_TYPE_GEOMETRY_LOD":2},{"OBJECT_TYPE_DECAL":4},{"OBJECT_TYPE_MODEL":8},{"OBJECT_TYPE_BLOCK_LIGHT":16},{"OBJECT_TYPE_NO_SHADOWS":32},{"OBJECT_TYPE_WORLDSPACE_TEXURE_BLEND":64},{"OBJECT_TYPE_DISABLED_IN_LOW_QUALITY":128},{"OBJECT_TYPE_NO_SUN_SHADOWS":256},{"OBJECT_TYPE_RENDER_WITH_DYNAMIC":512},{"OBJECT_TYPE_RENDER_TO_CUBEMAPS":1024},{"OBJECT_TYPE_PRECOMPUTED_VISMEMBERS":16384}],"uint32_t"]},{"PathStatusOptions":[[{"PathStatus_HasPath":0},{"PathStatus_WaypointIsGoal":1},{"PathStatus_GoalHasChanged":2}],"uint32_t"]},{"PermModelInfo_t::FlagEnum":[[{"PermModelInfo_t::FLAG_TRANSLUCENT":1},{"PermModelInfo_t::FLAG_TRANSLUCENT_TWO_PASS":2},{"PermModelInfo_t::FLAG_MODEL_IS_RUNTIME_COMBINED":4},{"PermModelInfo_t::FLAG_SOURCE1_IMPORT":8},{"PermModelInfo_t::FLAG_MODEL_PART_CHILD":16},{"PermModelInfo_t::FLAG_NAV_GEN_NONE":32},{"PermModelInfo_t::FLAG_NAV_GEN_HULL":64},{"PermModelInfo_t::FLAG_NO_FORCED_FADE":2048},{"PermModelInfo_t::FLAG_HAS_SKINNED_MESHES":1024},{"PermModelInfo_t::FLAG_DO_NOT_CAST_SHADOWS":131072},{"PermModelInfo_t::FLAG_FORCE_PHONEME_CROSSFADE":4096},{"PermModelInfo_t::FLAG_NO_ANIM_EVENTS":1048576},{"PermModelInfo_t::FLAG_ANIMATION_DRIVEN_FLEXES":2097152},{"PermModelInfo_t::FLAG_IMPLICIT_BIND_POSE_SEQUENCE":4194304},{"PermModelInfo_t::FLAG_MODEL_DOC":8388608}],"uint32_t"]},{"RenderBufferFlags_t":[[{"RENDER_BUFFER_USAGE_VERTEX_BUFFER":1},{"RENDER_BUFFER_USAGE_INDEX_BUFFER":2},{"RENDER_BUFFER_USAGE_SHADER_RESOURCE":4},{"RENDER_BUFFER_USAGE_UNORDERED_ACCESS":8},{"RENDER_BUFFER_BYTEADDRESS_BUFFER":16},{"RENDER_BUFFER_STRUCTURED_BUFFER":32},{"RENDER_BUFFER_APPEND_CONSUME_BUFFER":64},{"RENDER_BUFFER_UAV_COUNTER":128},{"RENDER_BUFFER_UAV_DRAW_INDIRECT_ARGS":256}],"uint32_t"]},{"RenderMultisampleType_t":[[{"RENDER_MULTISAMPLE_INVALID":-1},{"RENDER_MULTISAMPLE_NONE":0},{"RENDER_MULTISAMPLE_2X":1},{"RENDER_MULTISAMPLE_4X":2},{"RENDER_MULTISAMPLE_6X":3},{"RENDER_MULTISAMPLE_8X":4},{"RENDER_MULTISAMPLE_16X":5},{"RENDER_MULTISAMPLE_TYPE_COUNT":6}],"uint32_t"]},{"RenderPrimitiveType_t":[[{"RENDER_PRIM_POINTS":0},{"RENDER_PRIM_LINES":1},{"RENDER_PRIM_LINES_WITH_ADJACENCY":2},{"RENDER_PRIM_LINE_STRIP":3},{"RENDER_PRIM_LINE_STRIP_WITH_ADJACENCY":4},{"RENDER_PRIM_TRIANGLES":5},{"RENDER_PRIM_TRIANGLES_WITH_ADJACENCY":6},{"RENDER_PRIM_TRIANGLE_STRIP":7},{"RENDER_PRIM_TRIANGLE_STRIP_WITH_ADJACENCY":8},{"RENDER_PRIM_INSTANCED_QUADS":9},{"RENDER_PRIM_HETEROGENOUS":10},{"RENDER_PRIM_1_CONTROL_POINT_PATCHLIST":11},{"RENDER_PRIM_2_CONTROL_POINT_PATCHLIST":12},{"RENDER_PRIM_3_CONTROL_POINT_PATCHLIST":13},{"RENDER_PRIM_4_CONTROL_POINT_PATCHLIST":14},{"RENDER_PRIM_5_CONTROL_POINT_PATCHLIST":15},{"RENDER_PRIM_6_CONTROL_POINT_PATCHLIST":16},{"RENDER_PRIM_7_CONTROL_POINT_PATCHLIST":17},{"RENDER_PRIM_8_CONTROL_POINT_PATCHLIST":18},{"RENDER_PRIM_9_CONTROL_POINT_PATCHLIST":19},{"RENDER_PRIM_10_CONTROL_POINT_PATCHLIST":20},{"RENDER_PRIM_11_CONTROL_POINT_PATCHLIST":21},{"RENDER_PRIM_12_CONTROL_POINT_PATCHLIST":22},{"RENDER_PRIM_13_CONTROL_POINT_PATCHLIST":23},{"RENDER_PRIM_14_CONTROL_POINT_PATCHLIST":24},{"RENDER_PRIM_15_CONTROL_POINT_PATCHLIST":25},{"RENDER_PRIM_16_CONTROL_POINT_PATCHLIST":26},{"RENDER_PRIM_17_CONTROL_POINT_PATCHLIST":27},{"RENDER_PRIM_18_CONTROL_POINT_PATCHLIST":28},{"RENDER_PRIM_19_CONTROL_POINT_PATCHLIST":29},{"RENDER_PRIM_20_CONTROL_POINT_PATCHLIST":30},{"RENDER_PRIM_21_CONTROL_POINT_PATCHLIST":31},{"RENDER_PRIM_22_CONTROL_POINT_PATCHLIST":32},{"RENDER_PRIM_23_CONTROL_POINT_PATCHLIST":33},{"RENDER_PRIM_24_CONTROL_POINT_PATCHLIST":34},{"RENDER_PRIM_25_CONTROL_POINT_PATCHLIST":35},{"RENDER_PRIM_26_CONTROL_POINT_PATCHLIST":36},{"RENDER_PRIM_27_CONTROL_POINT_PATCHLIST":37},{"RENDER_PRIM_28_CONTROL_POINT_PATCHLIST":38},{"RENDER_PRIM_29_CONTROL_POINT_PATCHLIST":39},{"RENDER_PRIM_30_CONTROL_POINT_PATCHLIST":40},{"RENDER_PRIM_31_CONTROL_POINT_PATCHLIST":41},{"RENDER_PRIM_32_CONTROL_POINT_PATCHLIST":42},{"RENDER_PRIM_COMPUTE_SHADER":43},{"RENDER_PRIM_TYPE_COUNT":44}],"uint32_t"]},{"RenderSlotType_t":[[{"RENDER_SLOT_INVALID":-1},{"RENDER_SLOT_PER_VERTEX":0},{"RENDER_SLOT_PER_INSTANCE":1}],"uint32_t"]},{"ResetCycleOption":[[{"Beginning":0},{"SameCycleAsSource":1},{"InverseSourceCycle":2},{"FixedValue":3}],"uint32_t"]},{"ResourceDataEncodingType_t":[[{"RESOURCE_ENCODING_INVALID":-1},{"RESOURCE_ENCODING_INTROSPECTED":0},{"RESOURCE_ENCODING_KV3":1},{"RESOURCE_ENCODING_VTEX":2},{"RESOURCE_ENCODING_COMPRESSED_BYTES":3},{"RESOURCE_ENCODING_RAW_BYTES":4},{"RESOURCE_ENCODING_VSNAP":5},{"RESOURCE_ENCODING_VRMAN":6},{"RESOURCE_ENCODING_COUNT":7}],"uint32_t"]},{"SelectionSource_t":[[{"SelectionSource_Bool":0},{"SelectionSource_Enum":1},{"SelectionSource_Int":2}],"uint32_t"]},{"SelectorTagBehavior_t":[[{"SelectorTagBehavior_OnWhileCurrent":0},{"SelectorTagBehavior_OffWhenFinished":1},{"SelectorTagBehavior_OffBeforeFinished":2}],"uint32_t"]},{"SeqCmd_t":[[{"SeqCmd_Nop":0},{"SeqCmd_LinearDelta":1},{"SeqCmd_FetchFrameRange":2},{"SeqCmd_Slerp":3},{"SeqCmd_Add":4},{"SeqCmd_Subtract":5},{"SeqCmd_Scale":6},{"SeqCmd_Copy":7},{"SeqCmd_Blend":8},{"SeqCmd_Worldspace":9},{"SeqCmd_Sequence":10},{"SeqCmd_FetchCycle":11},{"SeqCmd_FetchFrame":12},{"SeqCmd_IKLockInPlace":13},{"SeqCmd_IKRestoreAll":14},{"SeqCmd_ReverseSequence":15},{"SeqCmd_Transform":16}],"uint32_t"]},{"SeqPoseSetting_t":[[{"SEQ_POSE_SETTING_CONSTANT":0},{"SEQ_POSE_SETTING_ROTATION":1},{"SEQ_POSE_SETTING_POSITION":2},{"SEQ_POSE_SETTING_VELOCITY":3}],"uint32_t"]},{"SolveIKChainAnimNodeDebugSetting":[[{"SOLVEIKCHAINANIMNODEDEBUGSETTING_None":0},{"SOLVEIKCHAINANIMNODEDEBUGSETTING_X_Axis_Circle":1},{"SOLVEIKCHAINANIMNODEDEBUGSETTING_Y_Axis_Circle":2},{"SOLVEIKCHAINANIMNODEDEBUGSETTING_Z_Axis_Circle":3},{"SOLVEIKCHAINANIMNODEDEBUGSETTING_Forward":4},{"SOLVEIKCHAINANIMNODEDEBUGSETTING_Up":5},{"SOLVEIKCHAINANIMNODEDEBUGSETTING_Left":6}],"uint32_t"]},{"SolveIKChainAnimNodeSettingSource":[[{"SOLVEIKCHAINANIMNODESETTINGSOURCE_Default":0},{"SOLVEIKCHAINANIMNODESETTINGSOURCE_Override":1}],"uint32_t"]},{"StepPhase":[[{"StepPhase_OnGround":0},{"StepPhase_InAir":1}],"uint32_t"]},{"ThreeState_t":[[{"TRS_FALSE":0},{"TRS_TRUE":1},{"TRS_NONE":2}],"uint32_t"]},{"VhitboxShapeType_t":[[{"VHITBOX_SHAPE_BOX":0},{"VHITBOX_SHAPE_SPHERE":1},{"VHITBOX_SHAPE_CAPSULE":2},{"VHITBOX_SHAPE_CYLINDER":3}],"uint8_t"]},{"collisionType_t":[[{"STATIC":0},{"DYNAMIC":1},{"KEYFRAMED":2}],"uint32_t"]},{"fieldtype_t":[[{"FIELD_VOID":0},{"FIELD_FLOAT32":1},{"FIELD_STRING":2},{"FIELD_VECTOR":3},{"FIELD_QUATERNION":4},{"FIELD_INT32":5},{"FIELD_BOOLEAN":6},{"FIELD_INT16":7},{"FIELD_CHARACTER":8},{"FIELD_COLOR32":9},{"FIELD_EMBEDDED":10},{"FIELD_CUSTOM":11},{"FIELD_CLASSPTR":12},{"FIELD_EHANDLE":13},{"FIELD_POSITION_VECTOR":14},{"FIELD_TIME":15},{"FIELD_TICK":16},{"FIELD_SOUNDNAME":17},{"FIELD_INPUT":18},{"FIELD_FUNCTION":19},{"FIELD_VMATRIX":20},{"FIELD_VMATRIX_WORLDSPACE":21},{"FIELD_MATRIX3X4_WORLDSPACE":22},{"FIELD_INTERVAL":23},{"FIELD_UNUSED":24},{"FIELD_VECTOR2D":25},{"FIELD_INT64":26},{"FIELD_VECTOR4D":27},{"FIELD_RESOURCE":28},{"FIELD_TYPEUNKNOWN":29},{"FIELD_CSTRING":30},{"FIELD_HSCRIPT":31},{"FIELD_VARIANT":32},{"FIELD_UINT64":33},{"FIELD_FLOAT64":34},{"FIELD_POSITIVEINTEGER_OR_NULL":35},{"FIELD_HSCRIPT_NEW_INSTANCE":36},{"FIELD_UINT32":37},{"FIELD_UTLSTRINGTOKEN":38},{"FIELD_QANGLE":39},{"FIELD_HMATERIAL":40},{"FIELD_HMODEL":41},{"FIELD_HANIMATIONGRAPH":42},{"FIELD_DIRECTION_VECTOR_WORLDSPACE":43},{"FIELD_QANGLE_WORLDSPACE":44},{"FIELD_QUATERNION_WORLDSPACE":45},{"FIELD_HSCRIPT_LIGHTBINDING":46},{"FIELD_V8_VALUE":47},{"FIELD_V8_OBJECT":48},{"FIELD_V8_ARRAY":49},{"FIELD_V8_CALLBACK_INFO":50},{"FIELD_UTLSTRING":51},{"FIELD_HRENDERTEXTURE":52},{"FIELD_HPARTICLESYSTEMDEFINITION":53},{"FIELD_UINT8":54},{"FIELD_UINT16":55},{"FIELD_CTRANSFORM":56},{"FIELD_CTRANSFORM_WORLDSPACE":57},{"FIELD_HPOSTPROCESSING":58},{"FIELD_MATRIX3X4":59},{"FIELD_SHIM":60},{"FIELD_CMOTIONTRANSFORM":61},{"FIELD_CMOTIONTRANSFORM_WORLDSPACE":62},{"FIELD_ATTACHMENT_HANDLE":63},{"FIELD_TYPECOUNT":64}],"uint8_t"]},{"propDataBreakableType":[[{"BREAKABLE_NONE":0},{"BREAKABLE_WOOD_CHUNKS":1},{"BREAKABLE_GLASS_CHUNKS":2},{"BREAKABLE_CONCRETE_CHUNKS":3},{"BREAKABLE_METAL_CHUNKS":4}],"uint32_t"]},{"propDataExplosionType":[[{"EXPLOSION_DEFAULT":0},{"EXPLOSION_MOLOTOV":1},{"EXPLOSION_GRENADE":2},{"EXPLOSION_FIREWORKS":3}],"uint32_t"]},{"propDataMultiplayerBreak_t":[[{"MULTIPLAYERBREAK_SERVER":0},{"MULTIPLAYERBREAK_CLIENT":1},{"MULTIPLAYERBREAK_BOTH":2},{"MULTIPLAYERBREAK_DEFAULT":3}],"uint32_t"]},{"vmix_filter_type_t":[[{"FILTER_UNKNOWN":-1},{"FILTER_LOWPASS":0},{"FILTER_HIGHPASS":1},{"FILTER_BANDPASS":2},{"FILTER_NOTCH":3},{"FILTER_PEAKING_EQ":4},{"FILTER_LOW_SHELF":5},{"FILTER_HIGH_SHELF":6}],"uint16_t"]},{"vmix_processor_type_t":[[{"VPROCESSOR_UNKNOWN":0},{"VPROCESSOR_RT_PITCH":1},{"VPROCESSOR_DYNAMICS":2},{"VPROCESSOR_PRESETDSP":3},{"VPROCESSOR_DELAY":4},{"VPROCESSOR_FULLWAVE_INTEGRATOR":5},{"VPROCESSOR_FILTER":6},{"VPROCESSOR_EQ8":7},{"VPROCESSOR_ENVELOPE":8},{"VPROCESSOR_VOCODER":9}],"uint16_t"]}]}
+{
+  "data": [
+    {
+      "RenderPrimitiveType_t": [
+        [
+          {
+            "RENDER_PRIM_POINTS": 0
+          },
+          {
+            "RENDER_PRIM_LINES": 1
+          },
+          {
+            "RENDER_PRIM_LINES_WITH_ADJACENCY": 2
+          },
+          {
+            "RENDER_PRIM_LINE_STRIP": 3
+          },
+          {
+            "RENDER_PRIM_LINE_STRIP_WITH_ADJACENCY": 4
+          },
+          {
+            "RENDER_PRIM_TRIANGLES": 5
+          },
+          {
+            "RENDER_PRIM_TRIANGLES_WITH_ADJACENCY": 6
+          },
+          {
+            "RENDER_PRIM_TRIANGLE_STRIP": 7
+          },
+          {
+            "RENDER_PRIM_TRIANGLE_STRIP_WITH_ADJACENCY": 8
+          },
+          {
+            "RENDER_PRIM_INSTANCED_QUADS": 9
+          },
+          {
+            "RENDER_PRIM_HETEROGENOUS": 10
+          },
+          {
+            "RENDER_PRIM_1_CONTROL_POINT_PATCHLIST": 11
+          },
+          {
+            "RENDER_PRIM_2_CONTROL_POINT_PATCHLIST": 12
+          },
+          {
+            "RENDER_PRIM_3_CONTROL_POINT_PATCHLIST": 13
+          },
+          {
+            "RENDER_PRIM_4_CONTROL_POINT_PATCHLIST": 14
+          },
+          {
+            "RENDER_PRIM_5_CONTROL_POINT_PATCHLIST": 15
+          },
+          {
+            "RENDER_PRIM_6_CONTROL_POINT_PATCHLIST": 16
+          },
+          {
+            "RENDER_PRIM_7_CONTROL_POINT_PATCHLIST": 17
+          },
+          {
+            "RENDER_PRIM_8_CONTROL_POINT_PATCHLIST": 18
+          },
+          {
+            "RENDER_PRIM_9_CONTROL_POINT_PATCHLIST": 19
+          },
+          {
+            "RENDER_PRIM_10_CONTROL_POINT_PATCHLIST": 20
+          },
+          {
+            "RENDER_PRIM_11_CONTROL_POINT_PATCHLIST": 21
+          },
+          {
+            "RENDER_PRIM_12_CONTROL_POINT_PATCHLIST": 22
+          },
+          {
+            "RENDER_PRIM_13_CONTROL_POINT_PATCHLIST": 23
+          },
+          {
+            "RENDER_PRIM_14_CONTROL_POINT_PATCHLIST": 24
+          },
+          {
+            "RENDER_PRIM_15_CONTROL_POINT_PATCHLIST": 25
+          },
+          {
+            "RENDER_PRIM_16_CONTROL_POINT_PATCHLIST": 26
+          },
+          {
+            "RENDER_PRIM_17_CONTROL_POINT_PATCHLIST": 27
+          },
+          {
+            "RENDER_PRIM_18_CONTROL_POINT_PATCHLIST": 28
+          },
+          {
+            "RENDER_PRIM_19_CONTROL_POINT_PATCHLIST": 29
+          },
+          {
+            "RENDER_PRIM_20_CONTROL_POINT_PATCHLIST": 30
+          },
+          {
+            "RENDER_PRIM_21_CONTROL_POINT_PATCHLIST": 31
+          },
+          {
+            "RENDER_PRIM_22_CONTROL_POINT_PATCHLIST": 32
+          },
+          {
+            "RENDER_PRIM_23_CONTROL_POINT_PATCHLIST": 33
+          },
+          {
+            "RENDER_PRIM_24_CONTROL_POINT_PATCHLIST": 34
+          },
+          {
+            "RENDER_PRIM_25_CONTROL_POINT_PATCHLIST": 35
+          },
+          {
+            "RENDER_PRIM_26_CONTROL_POINT_PATCHLIST": 36
+          },
+          {
+            "RENDER_PRIM_27_CONTROL_POINT_PATCHLIST": 37
+          },
+          {
+            "RENDER_PRIM_28_CONTROL_POINT_PATCHLIST": 38
+          },
+          {
+            "RENDER_PRIM_29_CONTROL_POINT_PATCHLIST": 39
+          },
+          {
+            "RENDER_PRIM_30_CONTROL_POINT_PATCHLIST": 40
+          },
+          {
+            "RENDER_PRIM_31_CONTROL_POINT_PATCHLIST": 41
+          },
+          {
+            "RENDER_PRIM_32_CONTROL_POINT_PATCHLIST": 42
+          },
+          {
+            "RENDER_PRIM_COMPUTE_SHADER": 43
+          },
+          {
+            "RENDER_PRIM_TYPE_COUNT": 44
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "AnimationProcessingType_t": [
+        [
+          {
+            "ANIMATION_PROCESSING_SERVER_SIMULATION": 0
+          },
+          {
+            "ANIMATION_PROCESSING_CLIENT_SIMULATION": 1
+          },
+          {
+            "ANIMATION_PROCESSING_CLIENT_PREDICTION": 2
+          },
+          {
+            "ANIMATION_PROCESSING_CLIENT_INTERPOLATION": 3
+          },
+          {
+            "ANIMATION_PROCESSING_CLIENT_RENDER": 4
+          },
+          {
+            "ANIMATION_PROCESSING_MAX": 5
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "ObjectTypeFlags_t": [
+        [
+          {
+            "OBJECT_TYPE_NONE": 0
+          },
+          {
+            "OBJECT_TYPE_IMAGE_LOD": 1
+          },
+          {
+            "OBJECT_TYPE_GEOMETRY_LOD": 2
+          },
+          {
+            "OBJECT_TYPE_DECAL": 4
+          },
+          {
+            "OBJECT_TYPE_MODEL": 8
+          },
+          {
+            "OBJECT_TYPE_BLOCK_LIGHT": 16
+          },
+          {
+            "OBJECT_TYPE_NO_SHADOWS": 32
+          },
+          {
+            "OBJECT_TYPE_WORLDSPACE_TEXURE_BLEND": 64
+          },
+          {
+            "OBJECT_TYPE_DISABLED_IN_LOW_QUALITY": 128
+          },
+          {
+            "OBJECT_TYPE_NO_SUN_SHADOWS": 256
+          },
+          {
+            "OBJECT_TYPE_RENDER_WITH_DYNAMIC": 512
+          },
+          {
+            "OBJECT_TYPE_RENDER_TO_CUBEMAPS": 1024
+          },
+          {
+            "OBJECT_TYPE_PRECOMPUTED_VISMEMBERS": 16384
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "Blend2DMode": [
+        [
+          {
+            "Blend2DMode_General": 0
+          },
+          {
+            "Blend2DMode_Directional": 1
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "AnimVrBoneTransformSource_t": [
+        [
+          {
+            "AnimVrBoneTransformSource_LiveStream": 0
+          },
+          {
+            "AnimVrBoneTransformSource_GripLimit": 1
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "FlexOpCode_t": [
+        [
+          {
+            "FLEX_OP_CONST": 1
+          },
+          {
+            "FLEX_OP_FETCH1": 2
+          },
+          {
+            "FLEX_OP_FETCH2": 3
+          },
+          {
+            "FLEX_OP_ADD": 4
+          },
+          {
+            "FLEX_OP_SUB": 5
+          },
+          {
+            "FLEX_OP_MUL": 6
+          },
+          {
+            "FLEX_OP_DIV": 7
+          },
+          {
+            "FLEX_OP_NEG": 8
+          },
+          {
+            "FLEX_OP_EXP": 9
+          },
+          {
+            "FLEX_OP_OPEN": 10
+          },
+          {
+            "FLEX_OP_CLOSE": 11
+          },
+          {
+            "FLEX_OP_COMMA": 12
+          },
+          {
+            "FLEX_OP_MAX": 13
+          },
+          {
+            "FLEX_OP_MIN": 14
+          },
+          {
+            "FLEX_OP_2WAY_0": 15
+          },
+          {
+            "FLEX_OP_2WAY_1": 16
+          },
+          {
+            "FLEX_OP_NWAY": 17
+          },
+          {
+            "FLEX_OP_COMBO": 18
+          },
+          {
+            "FLEX_OP_DOMINATE": 19
+          },
+          {
+            "FLEX_OP_DME_LOWER_EYELID": 20
+          },
+          {
+            "FLEX_OP_DME_UPPER_EYELID": 21
+          },
+          {
+            "FLEX_OP_SQRT": 22
+          },
+          {
+            "FLEX_OP_REMAPVALCLAMPED": 23
+          },
+          {
+            "FLEX_OP_SIN": 24
+          },
+          {
+            "FLEX_OP_COS": 25
+          },
+          {
+            "FLEX_OP_ABS": 26
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "RenderMultisampleType_t": [
+        [
+          {
+            "RENDER_MULTISAMPLE_INVALID": -1
+          },
+          {
+            "RENDER_MULTISAMPLE_NONE": 0
+          },
+          {
+            "RENDER_MULTISAMPLE_2X": 1
+          },
+          {
+            "RENDER_MULTISAMPLE_4X": 2
+          },
+          {
+            "RENDER_MULTISAMPLE_6X": 3
+          },
+          {
+            "RENDER_MULTISAMPLE_8X": 4
+          },
+          {
+            "RENDER_MULTISAMPLE_16X": 5
+          },
+          {
+            "RENDER_MULTISAMPLE_TYPE_COUNT": 6
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "IKSolverType": [
+        [
+          {
+            "IKSOLVER_Perlin": 0
+          },
+          {
+            "IKSOLVER_TwoBone": 1
+          },
+          {
+            "IKSOLVER_Fabrik": 2
+          },
+          {
+            "IKSOLVER_DogLeg3Bone": 3
+          },
+          {
+            "IKSOLVER_CCD": 4
+          },
+          {
+            "IKSOLVER_COUNT": 5
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "SolveIKChainAnimNodeDebugSetting": [
+        [
+          {
+            "SOLVEIKCHAINANIMNODEDEBUGSETTING_None": 0
+          },
+          {
+            "SOLVEIKCHAINANIMNODEDEBUGSETTING_X_Axis_Circle": 1
+          },
+          {
+            "SOLVEIKCHAINANIMNODEDEBUGSETTING_Y_Axis_Circle": 2
+          },
+          {
+            "SOLVEIKCHAINANIMNODEDEBUGSETTING_Z_Axis_Circle": 3
+          },
+          {
+            "SOLVEIKCHAINANIMNODEDEBUGSETTING_Forward": 4
+          },
+          {
+            "SOLVEIKCHAINANIMNODEDEBUGSETTING_Up": 5
+          },
+          {
+            "SOLVEIKCHAINANIMNODEDEBUGSETTING_Left": 6
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "FinishedConditionOption": [
+        [
+          {
+            "FinishedConditionOption_OnFinished": 0
+          },
+          {
+            "FinishedConditionOption_OnAlmostFinished": 1
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "AimMatrixBlendMode": [
+        [
+          {
+            "AimMatrixBlendMode_Additive": 0
+          },
+          {
+            "AimMatrixBlendMode_BoneMask": 1
+          },
+          {
+            "AimMatrixBlendMode_AdditiveModelSpace": 2
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "MeshDrawPrimitiveFlags_t": [
+        [
+          {
+            "MESH_DRAW_FLAGS_NONE": 0
+          },
+          {
+            "MESH_DRAW_FLAGS_USE_SHADOW_FAST_PATH": 1
+          },
+          {
+            "MESH_DRAW_FLAGS_USE_COMPRESSED_NORMAL_TANGENT": 2
+          },
+          {
+            "MESH_DRAW_INPUT_LAYOUT_IS_NOT_MATCHED_TO_MATERIAL": 8
+          },
+          {
+            "MESH_DRAW_FLAGS_USE_COMPRESSED_PER_VERTEX_LIGHTING": 16
+          },
+          {
+            "MESH_DRAW_FLAGS_USE_UNCOMPRESSED_PER_VERTEX_LIGHTING": 32
+          },
+          {
+            "MESH_DRAW_FLAGS_CAN_BATCH_WITH_DYNAMIC_SHADER_CONSTANTS": 64
+          },
+          {
+            "MESH_DRAW_FLAGS_DRAW_LAST": 128
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "AnimVRHand_t": [
+        [
+          {
+            "AnimVRHand_Left": 0
+          },
+          {
+            "AnimVRHand_Right": 1
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "SelectorTagBehavior_t": [
+        [
+          {
+            "SelectorTagBehavior_OnWhileCurrent": 0
+          },
+          {
+            "SelectorTagBehavior_OffWhenFinished": 1
+          },
+          {
+            "SelectorTagBehavior_OffBeforeFinished": 2
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "LightType_t": [
+        [
+          {
+            "MATERIAL_LIGHT_DISABLE": 0
+          },
+          {
+            "MATERIAL_LIGHT_POINT": 1
+          },
+          {
+            "MATERIAL_LIGHT_DIRECTIONAL": 2
+          },
+          {
+            "MATERIAL_LIGHT_SPOT": 3
+          },
+          {
+            "MATERIAL_LIGHT_ORTHO": 4
+          },
+          {
+            "MATERIAL_LIGHT_ENVIRONMENT_PROBE": 5
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "MotionSamplingMethod": [
+        [
+          {
+            "Uniform": 0
+          },
+          {
+            "AtFootCycleStart": 1
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "AnimParamButton_t": [
+        [
+          {
+            "ANIMPARAM_BUTTON_NONE": 0
+          },
+          {
+            "ANIMPARAM_BUTTON_DPAD_UP": 1
+          },
+          {
+            "ANIMPARAM_BUTTON_DPAD_RIGHT": 2
+          },
+          {
+            "ANIMPARAM_BUTTON_DPAD_DOWN": 3
+          },
+          {
+            "ANIMPARAM_BUTTON_DPAD_LEFT": 4
+          },
+          {
+            "ANIMPARAM_BUTTON_A": 5
+          },
+          {
+            "ANIMPARAM_BUTTON_B": 6
+          },
+          {
+            "ANIMPARAM_BUTTON_X": 7
+          },
+          {
+            "ANIMPARAM_BUTTON_Y": 8
+          },
+          {
+            "ANIMPARAM_BUTTON_LEFT_SHOULDER": 9
+          },
+          {
+            "ANIMPARAM_BUTTON_RIGHT_SHOULDER": 10
+          },
+          {
+            "ANIMPARAM_BUTTON_LTRIGGER": 11
+          },
+          {
+            "ANIMPARAM_BUTTON_RTRIGGER": 12
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "ChoiceMethod": [
+        [
+          {
+            "WeightedRandom": 0
+          },
+          {
+            "WeightedRandomNoRepeat": 1
+          },
+          {
+            "Iterate": 2
+          },
+          {
+            "IterateRandom": 3
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "PathStatusOptions": [
+        [
+          {
+            "PathStatus_HasPath": 0
+          },
+          {
+            "PathStatus_WaypointIsGoal": 1
+          },
+          {
+            "PathStatus_GoalHasChanged": 2
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "MorphLookupType_t": [
+        [
+          {
+            "LOOKUP_TYPE_TEXCOORD": 0
+          },
+          {
+            "LOOKUP_TYPE_VERTEX_ID": 1
+          },
+          {
+            "LOOKUP_TYPE_COUNT": 2
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "ThreeState_t": [
+        [
+          {
+            "TRS_FALSE": 0
+          },
+          {
+            "TRS_TRUE": 1
+          },
+          {
+            "TRS_NONE": 2
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "AnimVrFingerSplay_t": [
+        [
+          {
+            "AnimVrFingerSplay_Thumb_Index": 0
+          },
+          {
+            "AnimVrFingerSplay_Index_Middle": 1
+          },
+          {
+            "AnimVrFingerSplay_Middle_Ring": 2
+          },
+          {
+            "AnimVrFingerSplay_Ring_Pinky": 3
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "FootLockSubVisualization": [
+        [
+          {
+            "FOOTLOCKSUBVISUALIZATION_ReachabilityAnalysis": 0
+          },
+          {
+            "FOOTLOCKSUBVISUALIZATION_IKSolve": 1
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "FacingMode": [
+        [
+          {
+            "FacingMode_Manual": 0
+          },
+          {
+            "FacingMode_Path": 1
+          },
+          {
+            "FacingMode_LookTarget": 2
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "SeqCmd_t": [
+        [
+          {
+            "SeqCmd_Nop": 0
+          },
+          {
+            "SeqCmd_LinearDelta": 1
+          },
+          {
+            "SeqCmd_FetchFrameRange": 2
+          },
+          {
+            "SeqCmd_Slerp": 3
+          },
+          {
+            "SeqCmd_Add": 4
+          },
+          {
+            "SeqCmd_Subtract": 5
+          },
+          {
+            "SeqCmd_Scale": 6
+          },
+          {
+            "SeqCmd_Copy": 7
+          },
+          {
+            "SeqCmd_Blend": 8
+          },
+          {
+            "SeqCmd_Worldspace": 9
+          },
+          {
+            "SeqCmd_Sequence": 10
+          },
+          {
+            "SeqCmd_FetchCycle": 11
+          },
+          {
+            "SeqCmd_FetchFrame": 12
+          },
+          {
+            "SeqCmd_IKLockInPlace": 13
+          },
+          {
+            "SeqCmd_IKRestoreAll": 14
+          },
+          {
+            "SeqCmd_ReverseSequence": 15
+          },
+          {
+            "SeqCmd_Transform": 16
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "ChoiceBlendMethod": [
+        [
+          {
+            "SingleBlendTime": 0
+          },
+          {
+            "PerChoiceBlendTimes": 1
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "ChoiceChangeMethod": [
+        [
+          {
+            "OnReset": 0
+          },
+          {
+            "OnCycleEnd": 1
+          },
+          {
+            "OnResetOrCycleEnd": 2
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "MeshTranslucencyType_t": [
+        [
+          {
+            "MESH_TRANSLUCENCY_FULLY_OPAQUE": 0
+          },
+          {
+            "MESH_TRANSLUCENCY_PARTIALLY_ALPHA_BLENDED": 1
+          },
+          {
+            "MESH_TRANSLUCENCY_FULLY_ALPHA_BLENDED": 2
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "BinaryNodeChildOption": [
+        [
+          {
+            "Child1": 0
+          },
+          {
+            "Child2": 1
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "BoneMaskBlendSpace": [
+        [
+          {
+            "BlendSpace_Parent": 0
+          },
+          {
+            "BlendSpace_Model": 1
+          },
+          {
+            "BlendSpace_Model_RotationOnly": 2
+          },
+          {
+            "BlendSpace_Model_TranslationOnly": 3
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "AnimVectorSource": [
+        [
+          {
+            "MoveDirection": 0
+          },
+          {
+            "FacingDirection": 1
+          },
+          {
+            "LookDirection": 2
+          },
+          {
+            "VectorParameter": 3
+          },
+          {
+            "WayPointDirection": 4
+          },
+          {
+            "Acceleration": 5
+          },
+          {
+            "SlopeNormal": 6
+          },
+          {
+            "SlopeNormal_WorldSpace": 7
+          },
+          {
+            "LookTarget": 8
+          },
+          {
+            "LookTarget_WorldSpace": 9
+          },
+          {
+            "WayPointPosition": 10
+          },
+          {
+            "GoalPosition": 11
+          },
+          {
+            "RootMotionVelocity": 12
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "fieldtype_t": [
+        [
+          {
+            "FIELD_VOID": 0
+          },
+          {
+            "FIELD_FLOAT32": 1
+          },
+          {
+            "FIELD_STRING": 2
+          },
+          {
+            "FIELD_VECTOR": 3
+          },
+          {
+            "FIELD_QUATERNION": 4
+          },
+          {
+            "FIELD_INT32": 5
+          },
+          {
+            "FIELD_BOOLEAN": 6
+          },
+          {
+            "FIELD_INT16": 7
+          },
+          {
+            "FIELD_CHARACTER": 8
+          },
+          {
+            "FIELD_COLOR32": 9
+          },
+          {
+            "FIELD_EMBEDDED": 10
+          },
+          {
+            "FIELD_CUSTOM": 11
+          },
+          {
+            "FIELD_CLASSPTR": 12
+          },
+          {
+            "FIELD_EHANDLE": 13
+          },
+          {
+            "FIELD_POSITION_VECTOR": 14
+          },
+          {
+            "FIELD_TIME": 15
+          },
+          {
+            "FIELD_TICK": 16
+          },
+          {
+            "FIELD_SOUNDNAME": 17
+          },
+          {
+            "FIELD_INPUT": 18
+          },
+          {
+            "FIELD_FUNCTION": 19
+          },
+          {
+            "FIELD_VMATRIX": 20
+          },
+          {
+            "FIELD_VMATRIX_WORLDSPACE": 21
+          },
+          {
+            "FIELD_MATRIX3X4_WORLDSPACE": 22
+          },
+          {
+            "FIELD_INTERVAL": 23
+          },
+          {
+            "FIELD_UNUSED": 24
+          },
+          {
+            "FIELD_VECTOR2D": 25
+          },
+          {
+            "FIELD_INT64": 26
+          },
+          {
+            "FIELD_VECTOR4D": 27
+          },
+          {
+            "FIELD_RESOURCE": 28
+          },
+          {
+            "FIELD_TYPEUNKNOWN": 29
+          },
+          {
+            "FIELD_CSTRING": 30
+          },
+          {
+            "FIELD_HSCRIPT": 31
+          },
+          {
+            "FIELD_VARIANT": 32
+          },
+          {
+            "FIELD_UINT64": 33
+          },
+          {
+            "FIELD_FLOAT64": 34
+          },
+          {
+            "FIELD_POSITIVEINTEGER_OR_NULL": 35
+          },
+          {
+            "FIELD_HSCRIPT_NEW_INSTANCE": 36
+          },
+          {
+            "FIELD_UINT32": 37
+          },
+          {
+            "FIELD_UTLSTRINGTOKEN": 38
+          },
+          {
+            "FIELD_QANGLE": 39
+          },
+          {
+            "FIELD_HMATERIAL": 40
+          },
+          {
+            "FIELD_HMODEL": 41
+          },
+          {
+            "FIELD_HANIMATIONGRAPH": 42
+          },
+          {
+            "FIELD_DIRECTION_VECTOR_WORLDSPACE": 43
+          },
+          {
+            "FIELD_QANGLE_WORLDSPACE": 44
+          },
+          {
+            "FIELD_QUATERNION_WORLDSPACE": 45
+          },
+          {
+            "FIELD_HSCRIPT_LIGHTBINDING": 46
+          },
+          {
+            "FIELD_V8_VALUE": 47
+          },
+          {
+            "FIELD_V8_OBJECT": 48
+          },
+          {
+            "FIELD_V8_ARRAY": 49
+          },
+          {
+            "FIELD_V8_CALLBACK_INFO": 50
+          },
+          {
+            "FIELD_UTLSTRING": 51
+          },
+          {
+            "FIELD_HRENDERTEXTURE": 52
+          },
+          {
+            "FIELD_HPARTICLESYSTEMDEFINITION": 53
+          },
+          {
+            "FIELD_UINT8": 54
+          },
+          {
+            "FIELD_UINT16": 55
+          },
+          {
+            "FIELD_CTRANSFORM": 56
+          },
+          {
+            "FIELD_CTRANSFORM_WORLDSPACE": 57
+          },
+          {
+            "FIELD_HPOSTPROCESSING": 58
+          },
+          {
+            "FIELD_MATRIX3X4": 59
+          },
+          {
+            "FIELD_SHIM": 60
+          },
+          {
+            "FIELD_CMOTIONTRANSFORM": 61
+          },
+          {
+            "FIELD_CMOTIONTRANSFORM_WORLDSPACE": 62
+          },
+          {
+            "FIELD_ATTACHMENT_HANDLE": 63
+          },
+          {
+            "FIELD_TYPECOUNT": 64
+          }
+        ],
+        "uint8_t"
+      ]
+    },
+    {
+      "IKTargetCoordinateSystem": [
+        [
+          {
+            "IKTARGETCOORDINATESYSTEM_WorldSpace": 0
+          },
+          {
+            "IKTARGETCOORDINATESYSTEM_ModelSpace": 1
+          },
+          {
+            "IKTARGETCOORDINATESYSTEM_COUNT": 2
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "ModelSkeletonData_t::BoneFlags_t": [
+        [
+          {
+            "ModelSkeletonData_t::FLAG_NO_BONE_FLAGS": 0
+          },
+          {
+            "ModelSkeletonData_t::FLAG_BONEFLEXDRIVER": 4
+          },
+          {
+            "ModelSkeletonData_t::FLAG_PHYSICS": 16
+          },
+          {
+            "ModelSkeletonData_t::FLAG_ATTACHMENT": 32
+          },
+          {
+            "ModelSkeletonData_t::FLAG_ANIMATION": 64
+          },
+          {
+            "ModelSkeletonData_t::FLAG_MESH": 128
+          },
+          {
+            "ModelSkeletonData_t::FLAG_HITBOX": 256
+          },
+          {
+            "ModelSkeletonData_t::FLAG_RETARGET_SRC": 512
+          },
+          {
+            "ModelSkeletonData_t::FLAG_BONE_USED_BY_VERTEX_LOD0": 1024
+          },
+          {
+            "ModelSkeletonData_t::FLAG_BONE_USED_BY_VERTEX_LOD1": 2048
+          },
+          {
+            "ModelSkeletonData_t::FLAG_BONE_USED_BY_VERTEX_LOD2": 4096
+          },
+          {
+            "ModelSkeletonData_t::FLAG_BONE_USED_BY_VERTEX_LOD3": 8192
+          },
+          {
+            "ModelSkeletonData_t::FLAG_BONE_USED_BY_VERTEX_LOD4": 16384
+          },
+          {
+            "ModelSkeletonData_t::FLAG_BONE_USED_BY_VERTEX_LOD5": 32768
+          },
+          {
+            "ModelSkeletonData_t::FLAG_BONE_USED_BY_VERTEX_LOD6": 65536
+          },
+          {
+            "ModelSkeletonData_t::FLAG_BONE_HIDDEN": 131072
+          },
+          {
+            "ModelSkeletonData_t::FLAG_BONE_MERGE_READ": 262144
+          },
+          {
+            "ModelSkeletonData_t::FLAG_BONE_MERGE_WRITE": 524288
+          },
+          {
+            "ModelSkeletonData_t::FLAG_ALL_BONE_FLAGS": 1048575
+          },
+          {
+            "ModelSkeletonData_t::BLEND_PREALIGNED": 1048576
+          },
+          {
+            "ModelSkeletonData_t::FLAG_RIGIDLENGTH": 2097152
+          },
+          {
+            "ModelSkeletonData_t::FLAG_PROCEDURAL": 4194304
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "AnimVRHandMotionRange_t": [
+        [
+          {
+            "MotionRange_WithController": 0
+          },
+          {
+            "MotionRange_WithoutController": 1
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "InputLayoutVariation_t": [
+        [
+          {
+            "INPUT_LAYOUT_VARIATION_DEFAULT": 0
+          },
+          {
+            "INPUT_LAYOUT_VARIATION_STREAM1_INSTANCEID": 1
+          },
+          {
+            "INPUT_LAYOUT_VARIATION_STREAM1_INSTANCEID_MORPH_VERT_ID": 2
+          },
+          {
+            "INPUT_LAYOUT_VARIATION_MAX": 3
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "CAnimationGraphVisualizerPrimitiveType": [
+        [
+          {
+            "ANIMATIONGRAPHVISUALIZERPRIMITIVETYPE_Text": 0
+          },
+          {
+            "ANIMATIONGRAPHVISUALIZERPRIMITIVETYPE_Sphere": 1
+          },
+          {
+            "ANIMATIONGRAPHVISUALIZERPRIMITIVETYPE_Line": 2
+          },
+          {
+            "ANIMATIONGRAPHVISUALIZERPRIMITIVETYPE_Pie": 3
+          },
+          {
+            "ANIMATIONGRAPHVISUALIZERPRIMITIVETYPE_Axis": 4
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "BlendKeyType": [
+        [
+          {
+            "BlendKey_UserValue": 0
+          },
+          {
+            "BlendKey_Velocity": 1
+          },
+          {
+            "BlendKey_Distance": 2
+          },
+          {
+            "BlendKey_RemainingDistance": 3
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "MorphEncodingType_t": [
+        [
+          {
+            "ENCODING_TYPE_OBJECT_SPACE": 0
+          },
+          {
+            "ENCODING_TYPE_TANGENT_SPACE": 1
+          },
+          {
+            "ENCODING_TYPE_COUNT": 2
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "AnimVRFinger_t": [
+        [
+          {
+            "AnimVrFinger_Thumb": 0
+          },
+          {
+            "AnimVrFinger_Index": 1
+          },
+          {
+            "AnimVrFinger_Middle": 2
+          },
+          {
+            "AnimVrFinger_Ring": 3
+          },
+          {
+            "AnimVrFinger_Pinky": 4
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "SeqPoseSetting_t": [
+        [
+          {
+            "SEQ_POSE_SETTING_CONSTANT": 0
+          },
+          {
+            "SEQ_POSE_SETTING_ROTATION": 1
+          },
+          {
+            "SEQ_POSE_SETTING_POSITION": 2
+          },
+          {
+            "SEQ_POSE_SETTING_VELOCITY": 3
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "MorphFlexControllerRemapType_t": [
+        [
+          {
+            "MORPH_FLEXCONTROLLER_REMAP_PASSTHRU": 0
+          },
+          {
+            "MORPH_FLEXCONTROLLER_REMAP_2WAY": 1
+          },
+          {
+            "MORPH_FLEXCONTROLLER_REMAP_NWAY": 2
+          },
+          {
+            "MORPH_FLEXCONTROLLER_REMAP_EYELID": 3
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "ControlValue": [
+        [
+          {
+            "ControlValue_MoveHeading": 0
+          },
+          {
+            "ControlValue_MoveSpeed": 1
+          },
+          {
+            "ControlValue_FacingHeading": 2
+          },
+          {
+            "ControlValue_LookHeading": 3
+          },
+          {
+            "ControlValue_LookPitch": 4
+          },
+          {
+            "ControlValue_WayPointHeading": 5
+          },
+          {
+            "ControlValue_WayPointDistance": 6
+          },
+          {
+            "ControlValue_BoundaryRadius": 7
+          },
+          {
+            "ControlValue_TotalTranslation_SourceState": 8
+          },
+          {
+            "ControlValue_TotalTranslation_TargetState": 9
+          },
+          {
+            "ControlValue_RemainingTranslation_SourceState": 10
+          },
+          {
+            "ControlValue_RemainingTranslation_TargetState": 11
+          },
+          {
+            "ControlValue_MoveVsFacingDelta": 12
+          },
+          {
+            "ControlValue_SourceStateBlendWeight": 13
+          },
+          {
+            "ControlValue_TargetStateBlendWeight": 14
+          },
+          {
+            "ControlValue_TargetMoveHeading": 15
+          },
+          {
+            "ControlValue_TargetMoveSpeed": 16
+          },
+          {
+            "ControlValue_AccelerationHeading": 17
+          },
+          {
+            "ControlValue_AccelerationSpeed": 18
+          },
+          {
+            "ControlValue_SlopeHeading": 19
+          },
+          {
+            "ControlValue_SlopeAngle": 20
+          },
+          {
+            "ControlValue_SlopeYaw": 21
+          },
+          {
+            "ControlValue_SlopePitch": 22
+          },
+          {
+            "ControlValue_GoalDistance": 23
+          },
+          {
+            "ControlValue_AccelerationLeftRight": 24
+          },
+          {
+            "ControlValue_AccelerationFrontBack": 25
+          },
+          {
+            "ControlValue_RootMotionSpeed": 26
+          },
+          {
+            "ControlValue_RootMotionTurnSpeed": 27
+          },
+          {
+            "ControlValue_MoveHeadingRelativeToLookHeading": 28
+          },
+          {
+            "ControlValue_FingerCurl_Thumb": 29
+          },
+          {
+            "ControlValue_FingerCurl_Index": 30
+          },
+          {
+            "ControlValue_FingerCurl_Middle": 31
+          },
+          {
+            "ControlValue_FingerCurl_Ring": 32
+          },
+          {
+            "ControlValue_FingerCurl_Pinky": 33
+          },
+          {
+            "ControlValue_FingerSplay_Thumb_Index": 34
+          },
+          {
+            "ControlValue_FingerSplay_Index_Middle": 35
+          },
+          {
+            "ControlValue_FingerSplay_Middle_Ring": 36
+          },
+          {
+            "ControlValue_FingerSplay_Ring_Pinky": 37
+          },
+          {
+            "ControlValue_Count": 38
+          },
+          {
+            "ControlValue_Invalid": 255
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "MorphBundleType_t": [
+        [
+          {
+            "MORPH_BUNDLE_TYPE_NONE": 0
+          },
+          {
+            "MORPH_BUNDLE_TYPE_POSITION_SPEED": 1
+          },
+          {
+            "MORPH_BUNDLE_TYPE_NORMAL_WRINKLE": 2
+          },
+          {
+            "MORPH_BUNDLE_TYPE_COUNT": 3
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "RenderBufferFlags_t": [
+        [
+          {
+            "RENDER_BUFFER_USAGE_VERTEX_BUFFER": 1
+          },
+          {
+            "RENDER_BUFFER_USAGE_INDEX_BUFFER": 2
+          },
+          {
+            "RENDER_BUFFER_USAGE_SHADER_RESOURCE": 4
+          },
+          {
+            "RENDER_BUFFER_USAGE_UNORDERED_ACCESS": 8
+          },
+          {
+            "RENDER_BUFFER_BYTEADDRESS_BUFFER": 16
+          },
+          {
+            "RENDER_BUFFER_STRUCTURED_BUFFER": 32
+          },
+          {
+            "RENDER_BUFFER_APPEND_CONSUME_BUFFER": 64
+          },
+          {
+            "RENDER_BUFFER_UAV_COUNTER": 128
+          },
+          {
+            "RENDER_BUFFER_UAV_DRAW_INDIRECT_ARGS": 256
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "vmix_processor_type_t": [
+        [
+          {
+            "VPROCESSOR_UNKNOWN": 0
+          },
+          {
+            "VPROCESSOR_RT_PITCH": 1
+          },
+          {
+            "VPROCESSOR_DYNAMICS": 2
+          },
+          {
+            "VPROCESSOR_PRESETDSP": 3
+          },
+          {
+            "VPROCESSOR_DELAY": 4
+          },
+          {
+            "VPROCESSOR_FULLWAVE_INTEGRATOR": 5
+          },
+          {
+            "VPROCESSOR_FILTER": 6
+          },
+          {
+            "VPROCESSOR_EQ8": 7
+          },
+          {
+            "VPROCESSOR_ENVELOPE": 8
+          },
+          {
+            "VPROCESSOR_VOCODER": 9
+          }
+        ],
+        "uint16_t"
+      ]
+    },
+    {
+      "ModelBoneFlexComponent_t": [
+        [
+          {
+            "MODEL_BONE_FLEX_INVALID": -1
+          },
+          {
+            "MODEL_BONE_FLEX_TX": 0
+          },
+          {
+            "MODEL_BONE_FLEX_TY": 1
+          },
+          {
+            "MODEL_BONE_FLEX_TZ": 2
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "CubeMapFace_t": [
+        [
+          {
+            "CUBEMAP_FACE_POSITIVE_X": 0
+          },
+          {
+            "CUBEMAP_FACE_NEGATIVE_X": 1
+          },
+          {
+            "CUBEMAP_FACE_POSITIVE_Y": 2
+          },
+          {
+            "CUBEMAP_FACE_NEGATIVE_Y": 3
+          },
+          {
+            "CUBEMAP_FACE_POSITIVE_Z": 4
+          },
+          {
+            "CUBEMAP_FACE_NEGATIVE_Z": 5
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "LightSourceShape_t": [
+        [
+          {
+            "LIGHT_SOURCE_SHAPE_SPHERE": 0
+          },
+          {
+            "LIGHT_SOURCE_SHAPE_CAPSULE": 1
+          },
+          {
+            "LIGHT_SOURCE_SHAPE_RECTANGLE": 2
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "JiggleBoneSimSpace": [
+        [
+          {
+            "SimSpace_Local": 0
+          },
+          {
+            "SimSpace_Model": 1
+          },
+          {
+            "SimSpace_World": 2
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "vmix_filter_type_t": [
+        [
+          {
+            "FILTER_UNKNOWN": -1
+          },
+          {
+            "FILTER_LOWPASS": 0
+          },
+          {
+            "FILTER_HIGHPASS": 1
+          },
+          {
+            "FILTER_BANDPASS": 2
+          },
+          {
+            "FILTER_NOTCH": 3
+          },
+          {
+            "FILTER_PEAKING_EQ": 4
+          },
+          {
+            "FILTER_LOW_SHELF": 5
+          },
+          {
+            "FILTER_HIGH_SHELF": 6
+          }
+        ],
+        "uint16_t"
+      ]
+    },
+    {
+      "DampingSpeedFunction": [
+        [
+          {
+            "NoDamping": 0
+          },
+          {
+            "Constant": 1
+          },
+          {
+            "Spring": 2
+          },
+          {
+            "BouncySpring": 3
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "SolveIKChainAnimNodeSettingSource": [
+        [
+          {
+            "SOLVEIKCHAINANIMNODESETTINGSOURCE_Default": 0
+          },
+          {
+            "SOLVEIKCHAINANIMNODESETTINGSOURCE_Override": 1
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "AnimationSnapshotType_t": [
+        [
+          {
+            "ANIMATION_SNAPSHOT_SERVER_SIMULATION": 0
+          },
+          {
+            "ANIMATION_SNAPSHOT_CLIENT_SIMULATION": 1
+          },
+          {
+            "ANIMATION_SNAPSHOT_CLIENT_PREDICTION": 2
+          },
+          {
+            "ANIMATION_SNAPSHOT_CLIENT_INTERPOLATION": 3
+          },
+          {
+            "ANIMATION_SNAPSHOT_CLIENT_RENDER": 4
+          },
+          {
+            "ANIMATION_SNAPSHOT_FINAL_COMPOSITE": 5
+          },
+          {
+            "ANIMATION_SNAPSHOT_MAX": 6
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "PermModelInfo_t::FlagEnum": [
+        [
+          {
+            "PermModelInfo_t::FLAG_TRANSLUCENT": 1
+          },
+          {
+            "PermModelInfo_t::FLAG_TRANSLUCENT_TWO_PASS": 2
+          },
+          {
+            "PermModelInfo_t::FLAG_MODEL_IS_RUNTIME_COMBINED": 4
+          },
+          {
+            "PermModelInfo_t::FLAG_SOURCE1_IMPORT": 8
+          },
+          {
+            "PermModelInfo_t::FLAG_MODEL_PART_CHILD": 16
+          },
+          {
+            "PermModelInfo_t::FLAG_NAV_GEN_NONE": 32
+          },
+          {
+            "PermModelInfo_t::FLAG_NAV_GEN_HULL": 64
+          },
+          {
+            "PermModelInfo_t::FLAG_NO_FORCED_FADE": 2048
+          },
+          {
+            "PermModelInfo_t::FLAG_HAS_SKINNED_MESHES": 1024
+          },
+          {
+            "PermModelInfo_t::FLAG_DO_NOT_CAST_SHADOWS": 131072
+          },
+          {
+            "PermModelInfo_t::FLAG_FORCE_PHONEME_CROSSFADE": 4096
+          },
+          {
+            "PermModelInfo_t::FLAG_NO_ANIM_EVENTS": 1048576
+          },
+          {
+            "PermModelInfo_t::FLAG_ANIMATION_DRIVEN_FLEXES": 2097152
+          },
+          {
+            "PermModelInfo_t::FLAG_IMPLICIT_BIND_POSE_SEQUENCE": 4194304
+          },
+          {
+            "PermModelInfo_t::FLAG_MODEL_DOC": 8388608
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "SelectionSource_t": [
+        [
+          {
+            "SelectionSource_Bool": 0
+          },
+          {
+            "SelectionSource_Enum": 1
+          },
+          {
+            "SelectionSource_Int": 2
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "EntityLumpFlags_t": [
+        [
+          {
+            "ENTITY_LUMP_NONE": 0
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "IkEndEffectorType": [
+        [
+          {
+            "IkEndEffector_Attachment": 0
+          },
+          {
+            "IkEndEffector_Bone": 1
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "IkTargetType": [
+        [
+          {
+            "IkTarget_Attachment": 0
+          },
+          {
+            "IkTarget_Bone": 1
+          },
+          {
+            "IkTarget_Parameter_ModelSpace": 2
+          },
+          {
+            "IkTarget_Parameter_WorldSpace": 3
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "RenderSlotType_t": [
+        [
+          {
+            "RENDER_SLOT_INVALID": -1
+          },
+          {
+            "RENDER_SLOT_PER_VERTEX": 0
+          },
+          {
+            "RENDER_SLOT_PER_INSTANCE": 1
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "AnimValueSource": [
+        [
+          {
+            "MoveHeading": 0
+          },
+          {
+            "MoveSpeed": 1
+          },
+          {
+            "ForwardSpeed": 2
+          },
+          {
+            "StrafeSpeed": 3
+          },
+          {
+            "FacingHeading": 4
+          },
+          {
+            "ManualFacingHeading": 5
+          },
+          {
+            "LookHeading": 6
+          },
+          {
+            "LookPitch": 7
+          },
+          {
+            "Parameter": 8
+          },
+          {
+            "WayPointHeading": 9
+          },
+          {
+            "WayPointDistance": 10
+          },
+          {
+            "BoundaryRadius": 11
+          },
+          {
+            "TargetMoveHeading": 12
+          },
+          {
+            "TargetMoveSpeed": 13
+          },
+          {
+            "AccelerationHeading": 14
+          },
+          {
+            "AccelerationSpeed": 15
+          },
+          {
+            "SlopeHeading": 16
+          },
+          {
+            "SlopeAngle": 17
+          },
+          {
+            "SlopePitch": 18
+          },
+          {
+            "SlopeYaw": 19
+          },
+          {
+            "GoalDistance": 20
+          },
+          {
+            "AccelerationLeftRight": 21
+          },
+          {
+            "AccelerationFrontBack": 22
+          },
+          {
+            "RootMotionSpeed": 23
+          },
+          {
+            "RootMotionTurnSpeed": 24
+          },
+          {
+            "MoveHeadingRelativeToLookHeading": 25
+          },
+          {
+            "MaxMoveSpeed": 26
+          },
+          {
+            "FingerCurl_Thumb": 27
+          },
+          {
+            "FingerCurl_Index": 28
+          },
+          {
+            "FingerCurl_Middle": 29
+          },
+          {
+            "FingerCurl_Ring": 30
+          },
+          {
+            "FingerCurl_Pinky": 31
+          },
+          {
+            "FingerSplay_Thumb_Index": 32
+          },
+          {
+            "FingerSplay_Index_Middle": 33
+          },
+          {
+            "FingerSplay_Middle_Ring": 34
+          },
+          {
+            "FingerSplay_Ring_Pinky": 35
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "BoneTransformSpace_t": [
+        [
+          {
+            "BoneTransformSpace_Invalid": -1
+          },
+          {
+            "BoneTransformSpace_Parent": 0
+          },
+          {
+            "BoneTransformSpace_Model": 1
+          },
+          {
+            "BoneTransformSpace_World": 2
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "BinaryNodeTiming": [
+        [
+          {
+            "UseChild1": 0
+          },
+          {
+            "UseChild2": 1
+          },
+          {
+            "SyncChildren": 2
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "StepPhase": [
+        [
+          {
+            "StepPhase_OnGround": 0
+          },
+          {
+            "StepPhase_InAir": 1
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "ResetCycleOption": [
+        [
+          {
+            "Beginning": 0
+          },
+          {
+            "SameCycleAsSource": 1
+          },
+          {
+            "InverseSourceCycle": 2
+          },
+          {
+            "FixedValue": 3
+          }
+        ],
+        "uint32_t"
+      ]
+    },
+    {
+      "IKTargetSource": [
+        [
+          {
+            "IKTARGETSOURCE_Bone": 0
+          },
+          {
+            "IKTARGETSOURCE_AnimgraphParameter": 1
+          },
+          {
+            "IKTARGETSOURCE_COUNT": 2
+          }
+        ],
+        "uint32_t"
+      ]
+    }
+  ],
+  "updated_at": "1797559591245",
+  "version": 10202
+}
