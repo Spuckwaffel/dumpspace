@@ -1,0 +1,84 @@
+[Engine]
+Abi = 'msvc'
+CasePreservingName = false
+DetectionDone = true
+DrawTransitionIndex = -1
+EditorOnlyData = false
+EventGraphFastCalls = true
+FastIsChildOf = true
+FieldProperties = false
+LiveCoding = false
+OutlineNumber = false
+PointerSize = 4
+ProcessEventIndex = -1
+ShortPropertySizes = false
+Stats = false
+Version = '2.5'
+
+[Format]
+Version = 1
+
+[MeasuredMemberOffsets]
+'UArrayProperty.Inner' = 0x9C
+'UBoolProperty.BitMask' = 0x9C
+'UByteProperty.Enum' = 0x9C
+'UClassProperty.MetaClass' = 0xA0
+'UDelegateProperty.SignatureFunction' = 0x9C
+'UEnum.Names' = 0x4C
+'UField.Next' = 0x44
+'UFunction.Func' = 0xB0
+'UFunction.FunctionFlags' = 0xA0
+'UFunction.ParmsSize' = 0xAA
+'UInterfaceProperty.InterfaceClass' = 0x9C
+'UMapProperty.KeyProp' = 0x9C
+'UMapProperty.ValueProp' = 0xA0
+'UObject.ClassPrivate' = 0x30
+'UObject.NamePrivate' = 0x28
+'UObject.OuterPrivate' = 0x1C
+'UObjectPropertyBase.PropertyClass' = 0x9C
+'UProperty.ArrayDim' = 0x4C
+'UProperty.ElementSize' = 0x50
+'UProperty.Offset_Internal' = 0x74
+'UProperty.PropertyFlags' = 0x54
+'UStruct.Children' = 0x5C
+'UStruct.PropertiesSize' = 0x60
+'UStruct.SuperStruct' = 0x40
+'UStructProperty.Struct' = 0x9C
+
+[NamePool]
+AutoDetect = true
+BlockBits = 16
+BlocksOffset = 0x10
+EntryHeaderOffset = 0x0
+EntryStride = 2
+Kind = 'legacy-flat'
+LegacyChunksOffset = 0x0
+LegacyIndexOffset = -1
+LegacyNameOffset = 0x10
+LegacyWideNames = true
+LengthShift = 6
+
+[ObjectArray]
+AutoDetect = true
+ChunkPadding = 0x0
+Chunked = false
+ElementsPerChunk = 0x10000
+InlineChunks = false
+ItemStride = 4
+MaxChunksOffset = 0x18
+MaxElementsOffset = 0x8
+NumChunksOffset = 0x1C
+NumElementsOffset = 0x4
+ObjectPointerOffset = 0x0
+ObjectsOffset = 0x0
+PackedItems = false
+PointerXorKey = 0x0
+
+[Offsets.GEngine]
+Rva = 0x20730F0
+
+[Offsets.GNames]
+Rva = 0x2070CD8
+
+[Offsets.GObjects]
+Rva = 0x2066C08
