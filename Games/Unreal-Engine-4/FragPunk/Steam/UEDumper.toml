@@ -1,0 +1,125 @@
+[Decryption]
+Script = 'Decryption/FragPunk.Generated.lua'
+TraceScript = 'Tracers/FragPunk.lua'
+
+[Engine]
+Abi = 'msvc'
+CasePreservingName = true
+DetectedVersion = '4.26'
+DetectionDone = true
+DrawTransitionIndex = 105
+EditorOnlyData = false
+EventGraphFastCalls = true
+FastIsChildOf = true
+FieldProperties = true
+LiveCoding = false
+OutlineNumber = false
+PointerSize = 8
+ProcessEventIndex = -1
+ShortPropertySizes = false
+Stats = false
+Version = 'Auto'
+
+[Format]
+Version = 1
+
+[MeasuredMemberOffsets]
+'AController.IgnoreLookInput' = 0x2F8
+'APlayerController.RotationInput' = 0x4C8
+'FArrayProperty.Inner' = 0x90
+'FBoolProperty.ByteMask' = 0x92
+'FBoolProperty.ByteOffset' = 0x91
+'FBoolProperty.FieldMask' = 0x93
+'FBoolProperty.FieldSize' = 0x90
+'FByteProperty.Enum' = 0x90
+'FClassProperty.MetaClass' = 0x98
+'FDelegateProperty.SignatureFunction' = 0x90
+'FEnumProperty.Enum' = 0x98
+'FEnumProperty.UnderlyingProp' = 0x90
+'FFieldPathProperty.PropertyClass' = 0x90
+'FInterfaceProperty.InterfaceClass' = 0x90
+'FMapProperty.KeyProp' = 0x90
+'FMapProperty.ValueProp' = 0x98
+'FMeshBoneInfo.Size' = 0x10
+'FMulticastDelegateProperty.SignatureFunction' = 0x90
+'FObjectPropertyBase.PropertyClass' = 0x90
+'FProperty.ArrayDim' = 0x60
+'FProperty.ElementSize' = 0x64
+'FProperty.PropertyFlags' = 0x58
+'FReferenceSkeleton.FinalNameToIndexMap' = 0xA8
+'FReferenceSkeleton.FinalRefBoneInfo' = 0x90
+'FReferenceSkeleton.FinalRefBonePose' = 0x50
+'FReferenceSkeleton.RawNameToIndexMap' = 0x0
+'FReferenceSkeleton.RawRefBoneInfo' = 0x60
+'FReferenceSkeleton.RawRefBonePose' = 0x70
+'FSetProperty.ElementProp' = 0x90
+'FSoftClassProperty.MetaClass' = 0x98
+'UClass.ClassCastFlags' = -1
+'UEnum.Names' = 0x38
+'UFunction.FunctionFlags' = 0xC4
+'UFunction.ParmsSize' = 0xC8
+'UObject.ClassPrivate' = 0x28
+'UObject.InternalIndex' = 0x8
+'UObject.ObjectFlags' = 0xC
+'UObject.OuterPrivate' = 0x10
+'USceneComponent.ComponentToWorld' = 0x120
+'USkeletalMesh.RefSkeleton' = 0x1B0
+'UStruct.ChildProperties' = 0x88
+'UStruct.MinAlignment' = -1
+'UStruct.PropertiesSize' = 0x48
+
+[MemberOffsets]
+'FField.ClassPrivate' = 0x8
+'FFieldClass.Name' = 0x10
+'FName.DisplayIndex' = 0x4
+'FStructProperty.Struct' = 0x90
+'UFunction.Func' = 0xE0
+'UStruct.Children' = 0x50
+'UStruct.SuperStruct' = 0x60
+
+[NamePool]
+AutoDetect = false
+BlockBits = 16
+BlocksOffset = 0x0
+EntryHeaderOffset = 0x4
+EntryStride = 4
+Kind = 'pool'
+LegacyChunksOffset = 0x0
+LegacyIndexOffset = -1
+LegacyNameOffset = 0x10
+LegacyWideNames = false
+LengthShift = 1
+
+[Names]
+Map = 'Names/FragPunk.toml'
+
+[ObjectArray]
+AutoDetect = false
+ChunkPadding = 0x0
+Chunked = true
+ElementsPerChunk = 0x10000
+InlineChunks = false
+ItemStride = 24
+MaxChunksOffset = 0x18
+MaxElementsOffset = 0x10
+NumChunksOffset = 0x1C
+NumElementsOffset = 0x14
+ObjectPointerOffset = 0x8
+ObjectsOffset = 0x0
+PackedItems = false
+PointerXorKey = 0x0
+
+[Offsets.DrawTransition]
+Rva = 0xA695960
+
+[Offsets.GEngine]
+Rva = 0x13A79F28
+
+[Offsets.GNames]
+Rva = 0x13721780
+
+[Offsets.GObjects]
+Rva = 0x137D25C8
+
+[Offsets.WorldSignificanceManagers]
+Rva = 0x12D877C0
