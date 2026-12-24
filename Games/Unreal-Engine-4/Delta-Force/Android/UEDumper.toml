@@ -1,0 +1,109 @@
+[Decryption]
+Script = 'Decryption/DeltaForce.lua'
+
+[Engine]
+Abi = 'msvc'
+CasePreservingName = false
+DetectedVersion = '4.24'
+DetectionDone = true
+DrawTransitionIndex = -1
+EditorOnlyData = false
+EventGraphFastCalls = true
+FastIsChildOf = true
+FieldProperties = true
+LiveCoding = false
+OutlineNumber = false
+PointerSize = 8
+ProcessEventIndex = 69
+ShortPropertySizes = false
+Stats = false
+Version = 'Auto'
+
+[Format]
+Version = 1
+
+[MeasuredMemberOffsets]
+'AController.IgnoreLookInput' = 0x3E6
+'APlayerController.RotationInput' = 0x570
+'FArrayProperty.Inner' = 0x88
+'FBoolProperty.ByteMask' = 0x83
+'FBoolProperty.ByteOffset' = 0x82
+'FBoolProperty.FieldMask' = 0x84
+'FBoolProperty.FieldSize' = 0x81
+'FByteProperty.Enum' = 0x88
+'FClassProperty.MetaClass' = 0x90
+'FDelegateProperty.SignatureFunction' = 0x80
+'FEnumProperty.Enum' = 0x88
+'FEnumProperty.UnderlyingProp' = 0x80
+'FField.ClassPrivate' = 0x20
+'FField.Next' = 0x18
+'FFieldPathProperty.PropertyClass' = 0x80
+'FInterfaceProperty.InterfaceClass' = 0x88
+'FMapProperty.KeyProp' = 0x88
+'FMapProperty.ValueProp' = 0x90
+'FMulticastDelegateProperty.SignatureFunction' = 0x80
+'FObjectPropertyBase.PropertyClass' = 0x88
+'FSetProperty.ElementProp' = 0x80
+'FSoftClassProperty.MetaClass' = 0x90
+'FStructProperty.Struct' = 0x88
+'UClass.ClassCastFlags' = 0xD8
+'UClass.ClassDefaultObject' = 0x138
+'UFunction.FunctionFlags' = 0xB8
+'UFunction.ParmsSize' = 0xB2
+'UObject.ClassPrivate' = 0x8
+'UObject.InternalIndex' = 0x24
+'UObject.NamePrivate' = 0x1C
+'UObject.ObjectFlags' = 0x18
+'UObject.OuterPrivate' = 0x10
+'USceneComponent.ComponentToWorld' = 0x1D0
+'UStruct.ChildProperties' = 0x68
+'UStruct.Children' = 0x50
+'UStruct.MinAlignment' = 0x48
+'UStruct.PropertiesSize' = 0x3C
+
+[MemberOffsets]
+'FField.Owner' = 0x8
+
+[NamePool]
+AutoDetect = false
+BlockBits = 18
+BlocksOffset = 0x8
+EntryHeaderOffset = 0x0
+EntryStride = 2
+Kind = 'pool'
+LegacyChunksOffset = 0x0
+LegacyIndexOffset = -1
+LegacyNameOffset = 0x10
+LegacyWideNames = false
+LengthShift = 6
+
+[ObjectArray]
+AutoDetect = false
+ChunkPadding = 0x0
+Chunked = true
+ElementsPerChunk = 0x10000
+InlineChunks = false
+ItemStride = 24
+MaxChunksOffset = 0x8
+MaxElementsOffset = 0xC
+NumChunksOffset = 0x10
+NumElementsOffset = 0xC
+ObjectPointerOffset = 0x0
+ObjectsOffset = 0x18
+PackedItems = false
+PointerXorKey = 0x0
+
+[Offsets.GEngine]
+Rva = 0x209EC090
+
+[Offsets.GNames]
+Rva = 0x20688130
+
+[Offsets.GObjects]
+Rva = 0x206AEF50
+
+[Offsets.GWorld]
+Rva = 0x209F05D0
+
+[Offsets.ProcessEvent]
+Rva = 0x107E4460
