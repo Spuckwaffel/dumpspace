@@ -1,0 +1,65 @@
+[Engine]
+Abi = 'msvc'
+CasePreservingName = false
+DetectedVersion = '4.15'
+DetectionDone = true
+DrawTransitionIndex = -1
+EditorOnlyData = false
+EventGraphFastCalls = true
+FastIsChildOf = true
+FieldProperties = false
+LiveCoding = false
+OutlineNumber = false
+PointerSize = 8
+ProcessEventIndex = 59
+ShortPropertySizes = false
+Stats = false
+Version = 'Auto'
+
+[Format]
+Version = 1
+
+[MeasuredMemberOffsets]
+'UEnum.Names' = 0x30
+'USoftClassProperty.MetaClass' = -1
+
+[NamePool]
+AutoDetect = true
+BlockBits = 16
+BlocksOffset = 0x10
+EntryHeaderOffset = 0x0
+EntryStride = 2
+Kind = 'legacy-chunk-table'
+LegacyChunksOffset = 0x0
+LegacyIndexOffset = -1
+LegacyNameOffset = 0x10
+LegacyWideNames = false
+LengthShift = 6
+
+[ObjectArray]
+AutoDetect = true
+ChunkPadding = 0x0
+Chunked = false
+ElementsPerChunk = 0x10000
+InlineChunks = false
+ItemStride = 24
+MaxChunksOffset = 0x18
+MaxElementsOffset = 0x8
+NumChunksOffset = 0x1C
+NumElementsOffset = 0xC
+ObjectPointerOffset = 0x0
+ObjectsOffset = 0x0
+PackedItems = false
+PointerXorKey = 0x0
+
+[Offsets.GEngine]
+Rva = 0x60086B8
+
+[Offsets.GNames]
+Rva = 0x5F1D5F0
+
+[Offsets.GObjects]
+Rva = 0x5F23190
+
+[Offsets.ProcessEvent]
+Rva = 0x2673224
